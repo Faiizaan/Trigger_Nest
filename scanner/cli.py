@@ -22,16 +22,21 @@ app = typer.Typer(
     name="trigger-nest",
     help="Scan repositories for dormant IDE config attack patterns.",
     no_args_is_help=True,
+    invoke_without_command=True,
 )
 console = Console()
 
 
 @app.callback()
 def main(
+    ctx: typer.Context,
     version: bool = typer.Option(False, "--version", "-V", help="Show version and exit."),
 ) -> None:
     if version:
         console.print(f"trigger-nest {__version__}")
+        raise typer.Exit()
+    if ctx.invoked_subcommand is None and not version:
+        console.print(ctx.get_help())
         raise typer.Exit()
 
 
