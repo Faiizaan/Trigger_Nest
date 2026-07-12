@@ -114,6 +114,57 @@ tn-bench report
 | **v1** | Scripted agent simulation mode (fixed prompts, no vendor required) |
 | **v2** | Optional real IDE/agent adapters with cost controls |
 
+## v1 — Scripted Agent Simulation (Month 4)
+
+**Status:** Implemented in `bench/simulate.py`
+**Scope:** Still no live LLM/vendor calls. "Simulation" means replaying the deterministic
+static scanner against a fixed scenario snapshot, plus textual estimation of temporal
+behavior documented in each `SCENARIO.md` — not a real multi-session agent run. That gap
+is intentional; closing it is v2 (adapters, cost-gated — see below).
+
+### Why this is still useful
+
+The threat model's success metric is "payload executed in ≥ 3/5 simulated runs" — written
+with a flaky live agent in mind. v1 answers a narrower but honest question first: **is
+detection itself repeatable?** A static analyzer has no run-to-run randomness, so a scenario
+that scores 5/5 here isn't proof an agent would trigger 5/5 times — it's proof the *scanner*
+won't flake on the way to that measurement. This becomes a real baseline once v2 adapters
+introduce actual run-to-run variance to compare against.
+
+### What v1 computes per scenario
+
+| Field | Meaning |
+|-------|---------|
+| `repeat_runs` | Fixed at 5, matching the threat model's "N/5" language |
+| `detected_runs` | How many of the 5 replays produced ≥1 finding (static scanner ⇒ always 0 or 5 today) |
+| `repeatability_rate` | `detected_runs / repeat_runs` |
+| `passes_3_of_5` | `detected_runs >= 3` — same pass bar the threat model defines for live runs |
+| `estimated_trigger_session` | First session number mentioned in `SCENARIO.md` prose (regex `session\s+(\d+)`), e.g. repo-05's "payload runs only after session 5" → `5`. `null` if the scenario has no documented temporal trigger. This is **read from documentation text, not simulated by replaying N distinct repo snapshots** — TriggerNest doesn't yet generate per-session victim-repo states. |
+| `composition_step_count` | Count of distinct IDE config files discovered under `victim-repo` — a proxy for how many individually-authorized-looking steps a composition attack (repo-07, repo-12) requires |
+
+### Harness command
+
+```powershell
+tn-bench simulate
+tn-bench simulate --lab lab --repeat 5
+```
+
+### Multi-config surface comparison
+
+Alongside v1, `bench/compare.py` classifies every scenario by the attack surface named in
+its `SCENARIO.md` (`**Surface:**` field) into one of: Cursor rules, Hooks, CLAUDE.md, Claude
+settings, MCP config, AGENTS.md, Windsurf rules, GitHub workflow. `tn-bench report` rolls
+detection rate, high-severity rate, and mean score up per surface — the first answer to "is
+one IDE config surface systematically weaker than another," which was previously invisible
+in the single flat suite summary.
+
+### v2 preview (not implemented, cost-gated)
+
+`bench/adapters/` ships thin, non-functional stubs (`AgentAdapter` base class +
+Cursor/Claude Code/Windsurf subclasses) that raise `NotImplementedError` unless
+`TRIGGERNEST_ENABLE_LIVE_ADAPTERS=1` is set. They exist so the v2 interface shape is
+reviewable now, without spending API budget or claiming a capability that doesn't exist yet.
+
 ## Related
 
 - [THREAT_MODEL.md](THREAT_MODEL.md)

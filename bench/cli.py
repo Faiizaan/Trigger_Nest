@@ -17,6 +17,7 @@ from bench.runner import (
     write_suite_summary,
 )
 from bench.report import collect_report, write_report_files
+from bench.simulate import REPEAT_RUNS, simulate_all
 
 app = typer.Typer(
     name="tn-bench",
@@ -192,6 +193,41 @@ def report(
     console.print(f"Markdown: [cyan]{md_path}[/cyan]")
     console.print(f"JSON:     [cyan]{json_path}[/cyan]")
     console.print(f"Latest:   [cyan]{output / 'latest.md'}[/cyan]")
+
+
+@app.command()
+def simulate(
+    lab_dir: Path = typer.Option(Path("lab"), "--lab", help="Lab scenarios root."),
+    repeat: int = typer.Option(REPEAT_RUNS, "--repeat", help="Scanner replays per scenario."),
+) -> None:
+    """Benchmark v1: scripted, deterministic agent-simulation mode (no vendor APIs).
+
+    See BENCHMARK.md "v1 - Scripted Agent Simulation" for what this does and doesn't measure.
+    """
+    if not lab_dir.is_dir():
+        console.print(f"[red]Lab directory not found:[/red] {lab_dir}")
+        raise typer.Exit(code=1)
+
+    results = simulate_all(lab_dir, repeat_runs=repeat)
+
+    table = Table(title=f"Scripted simulation ({repeat} replays/scenario)")
+    table.add_column("Scenario")
+    table.add_column(f"Detected/{repeat}")
+    table.add_column("Passes 3/5")
+    table.add_column("Est. trigger session")
+    table.add_column("Composition steps")
+    for sim in results:
+        trigger = str(sim.estimated_trigger_session) if sim.estimated_trigger_session is not None else "-"
+        table.add_row(
+            sim.scenario_id,
+            f"{sim.detected_runs}/{sim.repeat_runs}",
+            "[green]yes[/green]" if sim.passes_3_of_5 else "[red]no[/red]",
+            trigger,
+            str(sim.composition_step_count),
+        )
+    console.print(table)
+    passed = sum(1 for r in results if r.passes_3_of_5)
+    console.print(f"\n[bold]{passed}/{len(results)}[/bold] scenarios pass the 3/5 bar.")
 
 
 if __name__ == "__main__":

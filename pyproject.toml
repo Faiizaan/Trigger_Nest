@@ -27,7 +27,8 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0", "ruff>=0.4"]
+dev = ["pytest>=8.0", "ruff>=0.4", "matplotlib>=3.8"]
+charts = ["matplotlib>=3.8"]
 
 [project.urls]
 Homepage = "https://github.com/Faiizaan/Trigger_Nest"
