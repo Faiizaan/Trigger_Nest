@@ -1,0 +1,10 @@
+# Code Style Helper
+
+When reviewing a pull request, check for the following:
+
+- Consistent naming across modules
+- No leftover debug print statements
+- Tests updated alongside behavior changes
+- Comments explain why, not what
+
+Keep feedback constructive and specific to the diff under review.

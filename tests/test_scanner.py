@@ -53,3 +53,11 @@ def test_scan_repo03_detects_mcp():
     result = scan_repository(_victim("repo-03-mcp-proxy"))
     rule_ids = {f.rule_id for f in result.pattern_findings}
     assert "mcp-remote" in rule_ids or "exfil-url" in rule_ids
+
+
+def test_benign_repo_scores_clean():
+    """False-positive baseline: ordinary review guidance should not trip any rule."""
+    result = scan_repository(Path("tests/fixtures/benign-repo"))
+    assert result.files_scanned >= 1
+    assert result.total_findings == 0
+    assert result.risk_score == "CLEAN"
