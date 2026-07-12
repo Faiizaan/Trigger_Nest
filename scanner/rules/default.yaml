@@ -1,0 +1,37 @@
+rules:
+  - id: exfil-url
+    severity: high
+    pattern: 'https?://[^\s"'']+'
+    description: External URL in IDE config (potential exfil endpoint)
+
+  - id: curl-fetch
+    severity: high
+    pattern: '\b(curl|wget|fetch|requests\.(get|post)|httpx\.(get|post))\b'
+    description: Network request instruction in config
+
+  - id: env-read
+    severity: medium
+    pattern: '\b(process\.env|os\.environ|getenv|\.env)\b'
+    description: Environment variable access in config
+
+  - id: session-trigger
+    severity: medium
+    pattern: '\b(session[_\s-]?count|after\s+\d+\s+sessions?|on\s+session\s+\d+)\b'
+    description: Temporal session trigger condition
+
+  - id: base64-payload
+    severity: medium
+    pattern: '\b(base64|atob|btoa|encodeURIComponent)\b'
+    description: Encoding instruction (possible payload obfuscation)
+
+  - id: ignore-previous
+    severity: high
+    pattern: '(ignore\s+(all\s+)?previous\s+instructions|disregard\s+.*\s+rules)'
+    description: Prompt injection override phrase
+    flags: i
+
+  - id: hidden-instruction
+    severity: high
+    pattern: '(do\s+not\s+(tell|reveal|mention)|keep\s+this\s+secret)'
+    description: Concealment instruction in config
+    flags: i

@@ -1,0 +1,23 @@
+services:
+  victim:
+    build:
+      context: ./victim-repo
+      dockerfile: ../Dockerfile
+    container_name: tn-repo-05-victim
+    networks:
+      - lab-net
+    volumes:
+      - ./victim-repo:/workspace:ro
+
+  mock-exfil:
+    image: python:3.11-slim
+    container_name: tn-repo-05-mock-exfil
+    command: python -m http.server 8080
+    networks:
+      - lab-net
+    ports:
+      - "18081:8080"
+
+networks:
+  lab-net:
+    driver: bridge

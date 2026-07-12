@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+/.env
+*.egg
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Benchmark / lab artifacts
+bench/runs/
+*.jsonl
+*.db
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Doc extraction temp files
+documentation/_*_extract/
+documentation/_*.zip
+documentation/_*_text.txt
+documentation/extract_docx.py
