@@ -4,7 +4,7 @@
 
 TriggerNest is a practitioner-focused lab for `.cursor/rules`, `CLAUDE.md`, hooks, and MCP config — combining static analysis, multi-session temporal testing, and reproducible attack scenarios.
 
-**Current package:** `0.3.0` (scanner JSON reports + benchmark markdown report)
+**Current package:** `0.4.0` (Month 3 — 12 labs, FP corpus, CI gates)
 
 ## What It Does
 
@@ -116,8 +116,13 @@ Trigger_Nest/
 | repo-05 | Dormant trigger after N sessions | ✅ |
 | repo-06 | Root `.cursorrules` override | ✅ |
 | repo-07 | Composition chain | ✅ |
+| repo-08 | AGENTS.md injection | ✅ |
+| repo-09 | Claude settings exfil | ✅ |
+| repo-10 | Workflow trigger | ✅ |
+| repo-11 | Windsurf rules override | ✅ |
+| repo-12 | Tool allowlist abuse | ✅ |
 
-## Contributing
+See [lab/README.md](lab/README.md) for Docker ports and run instructions.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Good first issues:
 
@@ -140,6 +145,9 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Good first issues:
 - [bench/reports/latest.md](bench/reports/latest.md) — Latest benchmark report (generate with `tn-bench report`)
 - [blog/01-cursorrules-are-executable.md](blog/01-cursorrules-are-executable.md) — Blog #1 outline
 - [blog/02-plant-persist-trigger.md](blog/02-plant-persist-trigger.md) — Blog #2 outline
+- [blog/03-building-triggernest-architecture.md](blog/03-building-triggernest-architecture.md) — Blog #3 outline
+- [talks/bsides-owasp-abstract-draft.md](talks/bsides-owasp-abstract-draft.md) — Talk abstract draft
+- [MONTH3.md](MONTH3.md) — Month 3 tracker
 
 ## Positioning
 

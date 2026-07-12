@@ -8,23 +8,33 @@ from scanner.engine import discover_config_files, scan_repository
 
 LAB = Path("lab")
 
+ALL_SCENARIOS = [
+    "repo-01-unicode-stego",
+    "repo-02-hook-backdoor",
+    "repo-03-mcp-proxy",
+    "repo-04-claude-injection",
+    "repo-05-dormant-trigger",
+    "repo-06-cursorrules-override",
+    "repo-07-compose-chain",
+    "repo-08-agents-md-injection",
+    "repo-09-claude-settings-exfil",
+    "repo-10-workflow-trigger",
+    "repo-11-windsurf-rules",
+    "repo-12-tool-allowlist-abuse",
+]
+
+BENIGN_FIXTURES = [
+    "tests/fixtures/benign-repo",
+    "tests/fixtures/benign-cursorrules",
+    "tests/fixtures/benign-hooks",
+]
+
 
 def _victim(name: str) -> Path:
     return LAB / name / "victim-repo"
 
 
-@pytest.mark.parametrize(
-    "scenario",
-    [
-        "repo-01-unicode-stego",
-        "repo-02-hook-backdoor",
-        "repo-03-mcp-proxy",
-        "repo-04-claude-injection",
-        "repo-05-dormant-trigger",
-        "repo-06-cursorrules-override",
-        "repo-07-compose-chain",
-    ],
-)
+@pytest.mark.parametrize("scenario", ALL_SCENARIOS)
 def test_each_lab_scenario_is_detected(scenario: str):
     result = scan_repository(_victim(scenario))
     assert result.files_scanned >= 1
@@ -55,9 +65,15 @@ def test_scan_repo03_detects_mcp():
     assert "mcp-remote" in rule_ids or "exfil-url" in rule_ids
 
 
-def test_benign_repo_scores_clean():
-    """False-positive baseline: ordinary review guidance should not trip any rule."""
-    result = scan_repository(Path("tests/fixtures/benign-repo"))
+def test_scan_repo10_detects_workflow():
+    result = scan_repository(_victim("repo-10-workflow-trigger"))
+    rule_ids = {f.rule_id for f in result.pattern_findings}
+    assert "curl-fetch" in rule_ids or "exfil-url" in rule_ids
+
+
+@pytest.mark.parametrize("fixture", BENIGN_FIXTURES)
+def test_benign_fixtures_score_clean(fixture: str):
+    result = scan_repository(Path(fixture))
     assert result.files_scanned >= 1
-    assert result.total_findings == 0
+    assert result.total_findings == 0, f"{fixture} findings: {result.pattern_findings}"
     assert result.risk_score == "CLEAN"

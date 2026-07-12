@@ -160,11 +160,6 @@ def summary(
 @app.command()
 def report(
     lab_dir: Path = typer.Option(Path("lab"), "--lab", help="Lab scenarios root."),
-    benign: Path = typer.Option(
-        Path("tests/fixtures/benign-repo"),
-        "--benign",
-        help="False-positive baseline fixture.",
-    ),
     output: Path = typer.Option(
         Path("bench/reports"),
         "--output",
@@ -172,16 +167,14 @@ def report(
         help="Directory for markdown/JSON reports.",
     ),
 ) -> None:
-    """Generate the first useful benchmark report (known-bad + FP baseline)."""
+    """Generate the first useful benchmark report (known-bad + FP baselines)."""
     if not lab_dir.is_dir():
         console.print(f"[red]Lab directory not found:[/red] {lab_dir}")
         raise typer.Exit(code=1)
-    if not benign.is_dir():
-        console.print(f"[red]Benign fixture not found:[/red] {benign}")
-        raise typer.Exit(code=1)
 
-    result = collect_report(lab_dir, benign)
+    result = collect_report(lab_dir)
     md_path, json_path = write_report_files(result, output)
+    fp_clean = all(fp.clean for fp in result.false_positives)
 
     table = Table(title="Benchmark report")
     table.add_column("Metric")
@@ -192,8 +185,8 @@ def report(
     )
     table.add_row("Mean score", str(result.known_bad.mean_score))
     table.add_row(
-        "FP baseline clean",
-        "[green]yes[/green]" if result.false_positive.clean else "[red]no[/red]",
+        "FP baselines clean",
+        "[green]yes[/green]" if fp_clean else "[red]no[/red]",
     )
     console.print(table)
     console.print(f"Markdown: [cyan]{md_path}[/cyan]")

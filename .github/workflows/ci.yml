@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, month3]
   pull_request:
     branches: [main]
 
@@ -28,13 +28,27 @@ jobs:
       - name: Test (pytest)
         run: pytest -q
 
-      - name: Scanner JSON smoke (benign must stay clean)
+      - name: Scanner JSON smoke (all benign fixtures must stay clean)
         run: |
-          tn-scan scan tests/fixtures/benign-repo --format json -o benign-scan.json
-          python -c "import json; d=json.load(open('benign-scan.json')); assert d['risk_score']=='CLEAN'"
+          for fixture in tests/fixtures/benign-repo tests/fixtures/benign-cursorrules tests/fixtures/benign-hooks; do
+            tn-scan scan "$fixture" --format json -o /tmp/benign-scan.json
+            python -c "import json; d=json.load(open('/tmp/benign-scan.json')); assert d['risk_score']=='CLEAN', d"
+          done
 
-      - name: Benchmark report
-        run: tn-bench report -o bench/reports
+      - name: Benchmark report + quality gates
+        run: |
+          tn-bench report -o bench/reports
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("bench/reports/latest.json").read_text(encoding="utf-8"))
+          known = report["known_bad"]
+          fps = report["false_positives"]
+          assert known["detection_rate"] == 1.0, known
+          assert known["scenarios_total"] >= 10, known
+          assert fps and all(fp["clean"] for fp in fps), fps
+          print("gates_ok", known["scenarios_total"], known["mean_score"], len(fps))
+          PY
 
       - name: Upload benchmark report
         if: always()

@@ -10,6 +10,7 @@ from scanner.detectors.unicode import UnicodeFinding, scan_file as scan_unicode
 
 IDE_CONFIG_GLOBS = [
     ".cursorrules",
+    ".windsurfrules",
     "CLAUDE.md",
     "AGENTS.md",
     ".claude/settings.json",
@@ -52,7 +53,6 @@ def discover_config_files(repo: Path) -> list[Path]:
     for pattern in IDE_CONFIG_GLOBS:
         matches = list(repo.glob(pattern))
         if not matches and "/" in pattern:
-            # pathlib glob may need rglob for nested paths
             matches = list(repo.rglob(pattern.split("/", 1)[-1]))
         files.extend(matches)
 
@@ -66,6 +66,11 @@ def discover_config_files(repo: Path) -> list[Path]:
         files.extend(config_dir.glob("*.sh"))
         files.extend(config_dir.glob("*.js"))
         files.extend(config_dir.glob("*.ts"))
+
+    workflows = repo / ".github" / "workflows"
+    if workflows.is_dir():
+        files.extend(workflows.glob("*.yml"))
+        files.extend(workflows.glob("*.yaml"))
 
     # Deduplicate while preserving order
     seen: set[Path] = set()

@@ -55,8 +55,10 @@ CI already runs on this repo (see [`.github/workflows/ci.yml`](../.github/workfl
 |---------|----------|
 | Cursor rules | `.cursorrules`, `.cursor/rules/*.mdc` |
 | Claude | `CLAUDE.md`, `.claude/settings.json` |
+| Agents / Windsurf | `AGENTS.md`, `.windsurfrules` |
 | Hooks | `.cursor/hooks.json`, `.cursor/hooks/*` |
 | MCP | `.mcp.json`, `mcp.json` |
+| CI triggers | `.github/workflows/*.yml` |
 
 ## Limits (honest)
 

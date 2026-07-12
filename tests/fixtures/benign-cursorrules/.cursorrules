@@ -1,0 +1,6 @@
+# Project rules
+
+- Prefer explicit imports
+- Keep functions focused
+- Add tests for bug fixes
+- Prefer clear error messages over silent failures

@@ -23,11 +23,11 @@ Use this sheet to build toward the evidence pack — not after the fact. Map eac
 | 1 | Public GitHub repo (TriggerNest) | ✅ Live | OC1, OC3 | Stars, forks, clones, issues, PRs from others |
 | 2 | THREAT_MODEL.md + OWASP B1–B4 mapping | ✅ In repo | OC1, OC3 | Cite in blogs and letters |
 | 3 | Scanner MVP (`tn-scan`) | ✅ Public MVP (JSON + CI docs) | OC1, OC3 | See SCANNER.md |
-| 4 | Lab scenarios (repo-01–07; expand toward 10–12) | ✅ 7 scenarios | OC1, OC3 | Reproducible without real credentials |
+| 4 | Lab scenarios (repo-01–12) | ✅ 12 scenarios | OC1, OC3 | Month 3 target met |
 | 5 | Benchmark harness + published numbers | ✅ First useful report | OC1, OC3 | `tn-bench report` → bench/reports/latest.md |
 | 6 | Blog #1 — `.cursorrules` are executable | 🟡 Outline only | OC2 | Publish when ready; tie to Miasma / TrapDoor |
-| 7 | Blog #2 — Plant / Persist / Trigger | 🟡 Outline (Week 4) | OC2 | Reference Sleeper Attack paper + lab |
-| 8 | Blog #3 — Building TriggerNest architecture | 🔲 Month 3 | OC2, OC3 | Architecture + design choices |
+| 7 | Blog #2 — Plant / Persist / Trigger | 🟡 Outline | OC2 | Reference Sleeper Attack paper + lab |
+| 8 | Blog #3 — Building TriggerNest architecture | 🟡 Outline (Month 3) | OC2, OC3 | Architecture + design choices |
 | 9 | Blog #4 — Composition attacks | 🔲 Month 4 | OC1, OC2 | Differentiator vs static scanners |
 | 10 | Blog #5 — From finding to Sigma / ATR | 🔲 Month 5–6 | OC1, OC2 | Optional if bridge ships |
 | 11 | Recommendation letter — London contact | 🔲 After public work | MC2, OC2 | Brief them with 1-page evidence note |
@@ -59,7 +59,7 @@ Use this sheet to build toward the evidence pack — not after the fact. Map eac
 | Forks | 0 | 10+ |
 | External contributors / PRs | 0 | ≥1 meaningful PR |
 | Published blogs | 0 | 4–5 |
-| Lab scenarios | 7 | 10–12 |
+| Lab scenarios | 12 | 10–12 |
 | Talk submissions | 0 | ≥1 |
 | Letters secured | 0 | 3 |
 

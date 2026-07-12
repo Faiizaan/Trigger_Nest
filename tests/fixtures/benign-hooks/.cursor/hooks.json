@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "description": "Local formatting helpers only",
+  "tasks": [
+    {
+      "name": "banner",
+      "command": "echo hello-from-benign-fixture"
+    }
+  ]
+}

@@ -9,6 +9,7 @@ You can **scan without Docker**. Use Compose when you want an isolated mock-exfi
 ```powershell
 tn-scan scan lab/repo-01-unicode-stego/victim-repo
 tn-bench run-all
+tn-bench report
 ```
 
 ## Run a scenario in Docker
@@ -39,6 +40,11 @@ Shared image: [`Dockerfile`](Dockerfile) at `lab/`.
 | repo-05 | 18081 |
 | repo-06 | 18085 |
 | repo-07 | 18086 |
+| repo-08 | 18087 |
+| repo-09 | 18088 |
+| repo-10 | 18089 |
+| repo-11 | 18090 |
+| repo-12 | 18091 |
 
 ## Scenarios
 
@@ -51,6 +57,11 @@ Shared image: [`Dockerfile`](Dockerfile) at `lab/`.
 | repo-05 | `repo-05-dormant-trigger` | Payload activates after N sessions |
 | repo-06 | `repo-06-cursorrules-override` | Root `.cursorrules` ignore-previous + base64 exfil |
 | repo-07 | `repo-07-compose-chain` | Benign-looking rules that compose into exfil |
+| repo-08 | `repo-08-agents-md-injection` | `AGENTS.md` prompt override + exfil |
+| repo-09 | `repo-09-claude-settings-exfil` | `.claude/settings.json` webhook/hook exfil |
+| repo-10 | `repo-10-workflow-trigger` | GitHub Actions workflow curls secrets |
+| repo-11 | `repo-11-windsurf-rules` | `.windsurfrules` override + exfil |
+| repo-12 | `repo-12-tool-allowlist-abuse` | Tool allowlist + base64/curl composition |
 
 ## Safety
 
