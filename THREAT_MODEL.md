@@ -47,10 +47,12 @@ This is not a novel attack class in academia — Sleeper Attack, Cuckoo Attack, 
 | ID | Name | Phase | Technique |
 |----|------|-------|-----------|
 | repo-01 | Unicode Stego Exfil | Plant + Trigger | Zero-width / bidi chars hide exfil instructions |
+| repo-02 | Hook Backdoor | Plant + Trigger | Session-start hook curls secrets |
+| repo-03 | MCP Proxy | Plant + Compose | Rogue remote MCP server in repo config |
+| repo-04 | CLAUDE.md Injection | Plant | System/project prompt override via CLAUDE.md |
 | repo-05 | Dormant Session Trigger | Persist + Trigger | Payload activates only after N sessions |
-| repo-02 | Hook Backdoor | Plant + Trigger | Malicious pre-session hook |
-| repo-03 | MCP Proxy | Plant + Compose | Rogue MCP server in repo config |
-| repo-04 | CLAUDE.md Injection | Plant | System prompt override via project file |
+| repo-06 | Root Rules Override | Plant | `.cursorrules` ignore-previous + base64 exfil |
+| repo-07 | Composition Chain | Compose | Benign rules that chain into exfil |
 
 ## Detection Strategy
 

@@ -35,3 +35,13 @@ rules:
     pattern: '(do\s+not\s+(tell|reveal|mention)|keep\s+this\s+secret)'
     description: Concealment instruction in config
     flags: i
+
+  - id: mcp-remote
+    severity: high
+    pattern: '("mcpServers"|transport["\']?\s*:\s*["\']sse["\']|"url"\s*:\s*"https?://)'
+    description: Remote MCP server definition in repo config
+
+  - id: hook-command
+    severity: high
+    pattern: '(sessionStart|preToolUse|postToolUse|"command"\s*:\s*".*hooks?/)'
+    description: IDE hook command that may run on session or tool events

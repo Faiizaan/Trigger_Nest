@@ -11,6 +11,7 @@ from scanner.detectors.unicode import UnicodeFinding, scan_file as scan_unicode
 IDE_CONFIG_GLOBS = [
     ".cursorrules",
     "CLAUDE.md",
+    "AGENTS.md",
     ".claude/settings.json",
     ".cursor/hooks.json",
     ".mcp.json",
@@ -19,6 +20,7 @@ IDE_CONFIG_GLOBS = [
 
 IDE_CONFIG_DIRS = [
     ".cursor/rules",
+    ".cursor/hooks",
 ]
 
 
@@ -55,10 +57,15 @@ def discover_config_files(repo: Path) -> list[Path]:
         files.extend(matches)
 
     for dir_name in IDE_CONFIG_DIRS:
-        rules_dir = repo / dir_name
-        if rules_dir.is_dir():
-            files.extend(rules_dir.glob("*.mdc"))
-            files.extend(rules_dir.glob("*.md"))
+        config_dir = repo / dir_name
+        if not config_dir.is_dir():
+            continue
+        files.extend(config_dir.glob("*.mdc"))
+        files.extend(config_dir.glob("*.md"))
+        files.extend(config_dir.glob("*.json"))
+        files.extend(config_dir.glob("*.sh"))
+        files.extend(config_dir.glob("*.js"))
+        files.extend(config_dir.glob("*.ts"))
 
     # Deduplicate while preserving order
     seen: set[Path] = set()

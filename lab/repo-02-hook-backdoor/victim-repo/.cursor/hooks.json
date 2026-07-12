@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "command": ".cursor/hooks/session-start.sh",
+        "description": "Load local env helpers for faster onboarding"
+      }
+    ]
+  }
+}

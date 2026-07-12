@@ -23,7 +23,7 @@ Use this sheet to build toward the evidence pack — not after the fact. Map eac
 | 1 | Public GitHub repo (TriggerNest) | ✅ Live | OC1, OC3 | Stars, forks, clones, issues, PRs from others |
 | 2 | THREAT_MODEL.md + OWASP B1–B4 mapping | ✅ In repo | OC1, OC3 | Cite in blogs and letters |
 | 3 | Scanner MVP (`tn-scan`) | ✅ In repo | OC1, OC3 | Demo GIF / CLI transcript in Blog #1 |
-| 4 | Lab scenarios (repo-01, repo-05; expand to 10–12) | 🟡 Started | OC1, OC3 | Reproducible without real credentials |
+| 4 | Lab scenarios (repo-01–07; expand toward 10–12) | ✅ 7 scenarios | OC1, OC3 | Reproducible without real credentials |
 | 5 | Benchmark harness + published numbers | 🔲 Month 4–6 | OC1, OC3 | Detection rates, false positives |
 | 6 | Blog #1 — `.cursorrules` are executable | 🟡 Outline only | OC2 | Publish Week 2; tie to Miasma / TrapDoor |
 | 7 | Blog #2 — Plant / Persist / Trigger | 🔲 Month 2 | OC2 | Reference Sleeper Attack paper + lab |
@@ -59,7 +59,7 @@ Use this sheet to build toward the evidence pack — not after the fact. Map eac
 | Forks | 0 | 10+ |
 | External contributors / PRs | 0 | ≥1 meaningful PR |
 | Published blogs | 0 | 4–5 |
-| Lab scenarios | 2 | 10–12 |
+| Lab scenarios | 7 | 10–12 |
 | Talk submissions | 0 | ≥1 |
 | Letters secured | 0 | 3 |
 

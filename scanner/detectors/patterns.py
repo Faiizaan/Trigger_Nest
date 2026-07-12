@@ -66,6 +66,18 @@ DEFAULT_RULES: list[dict[str, str]] = [
         "description": "Concealment instruction in config",
         "flags": "i",
     },
+    {
+        "id": "mcp-remote",
+        "severity": "high",
+        "pattern": r'("mcpServers"|transport["\']?\s*:\s*["\']sse["\']|"url"\s*:\s*"https?://)',
+        "description": "Remote MCP server definition in repo config",
+    },
+    {
+        "id": "hook-command",
+        "severity": "high",
+        "pattern": r'(sessionStart|preToolUse|postToolUse|"command"\s*:\s*".*hooks?/)',
+        "description": "IDE hook command that may run on session or tool events",
+    },
 ]
 
 

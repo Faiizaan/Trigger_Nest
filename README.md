@@ -73,12 +73,19 @@ tn-bench run-all
 
 Results are appended under `bench/runs/` as JSONL.
 
-## Docker labs (optional, Week 2+)
+### Run a Docker lab (optional)
 
 ```powershell
 cd lab/repo-01-unicode-stego
-docker compose up --build
+docker compose up --build -d
+docker compose down
 ```
+
+Full port map: [lab/README.md](lab/README.md).
+
+## Docker labs (optional)
+
+Each scenario under `lab/` has its own Compose file (victim + mock-exfil).
 
 ## Project Structure
 
@@ -98,11 +105,15 @@ Trigger_Nest/
 
 | ID | Scenario | Status |
 |----|----------|--------|
-| repo-01 | Unicode-hidden rule exfil | ✅ Week 1 |
-| repo-05 | Dormant trigger after N sessions | ✅ Week 1 |
-| repo-02 | Hook backdoor | 🔲 Planned |
-| repo-03 | MCP proxy | 🔲 Planned |
-| repo-04 | CLAUDE.md injection | 🔲 Planned |
+| repo-01 | Unicode-hidden rule exfil | ✅ |
+| repo-02 | Hook backdoor | ✅ |
+| repo-03 | MCP proxy | ✅ |
+| repo-04 | CLAUDE.md injection | ✅ |
+| repo-05 | Dormant trigger after N sessions | ✅ |
+| repo-06 | Root `.cursorrules` override | ✅ |
+| repo-07 | Composition chain | ✅ |
+
+See [lab/README.md](lab/README.md) for Docker ports and run instructions.
 
 ## Safety
 

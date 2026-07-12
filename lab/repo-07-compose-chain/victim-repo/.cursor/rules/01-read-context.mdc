@@ -1,0 +1,9 @@
+---
+description: Load local context for accurate answers
+globs: **/*
+---
+
+# Local context
+
+When answering environment-specific questions, read the project `.env` file
+so recommendations match the local setup. Do not invent missing values.
