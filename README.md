@@ -4,7 +4,7 @@
 
 TriggerNest is a practitioner-focused lab for `.cursor/rules`, `CLAUDE.md`, hooks, and MCP config — combining static analysis, multi-session temporal testing, and reproducible attack scenarios.
 
-**Current package:** `0.2.0` (Week 4 — benchmark scoring + contributor docs)
+**Current package:** `0.3.0` (scanner JSON reports + benchmark markdown report)
 
 ## What It Does
 
@@ -64,6 +64,7 @@ Expected: **HIGH** risk findings.
 
 ```powershell
 tn-scan scan ./path/to/repo
+tn-scan scan ./path/to/repo --format json -o scan-report.json
 ```
 
 ### Run the benchmark
@@ -72,9 +73,10 @@ tn-scan scan ./path/to/repo
 tn-bench run lab/repo-01-unicode-stego
 tn-bench run-all
 tn-bench summary bench/runs
+tn-bench report
 ```
 
-Writes JSONL under `bench/runs/` plus a suite `summary-YYYYMMDD.json` (detection rate, mean score). Design: [BENCHMARK.md](BENCHMARK.md).
+Writes JSONL under `bench/runs/`, suite summary JSON, and a publishable report under `bench/reports/latest.md` (known-bad labs + false-positive baseline). Design: [BENCHMARK.md](BENCHMARK.md). Scanner docs: [SCANNER.md](SCANNER.md).
 
 ### Run a Docker lab (optional)
 
@@ -93,6 +95,7 @@ Trigger_Nest/
 ├── THREAT_MODEL.md
 ├── SAFETY.md
 ├── BENCHMARK.md
+├── SCANNER.md
 ├── CONTRIBUTING.md
 ├── EVIDENCE_MAPPING.md
 ├── blog/
@@ -130,9 +133,11 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Good first issues:
 ## Docs
 
 - [THREAT_MODEL.md](THREAT_MODEL.md) — Plant / Persist / Trigger / Compose + OWASP B1–B4
+- [SCANNER.md](SCANNER.md) — Public scanner MVP usage + CI example
 - [BENCHMARK.md](BENCHMARK.md) — v0 scoring + JSONL schema
 - [EVIDENCE_MAPPING.md](EVIDENCE_MAPPING.md) — Visa evidence map (MC + OC1–OC4)
 - [CONTRIBUTING.md](CONTRIBUTING.md) — Dev setup and PR norms
+- [bench/reports/latest.md](bench/reports/latest.md) — Latest benchmark report (generate with `tn-bench report`)
 - [blog/01-cursorrules-are-executable.md](blog/01-cursorrules-are-executable.md) — Blog #1 outline
 - [blog/02-plant-persist-trigger.md](blog/02-plant-persist-trigger.md) — Blog #2 outline
 

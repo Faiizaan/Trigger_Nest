@@ -16,6 +16,7 @@ from bench.runner import (
     run_scenario,
     write_suite_summary,
 )
+from bench.report import collect_report, write_report_files
 
 app = typer.Typer(
     name="tn-bench",
@@ -154,6 +155,50 @@ def summary(
     table.add_row("Mean score", str(suite.mean_score))
     console.print(table)
     console.print(f"Wrote [cyan]{out}[/cyan]")
+
+
+@app.command()
+def report(
+    lab_dir: Path = typer.Option(Path("lab"), "--lab", help="Lab scenarios root."),
+    benign: Path = typer.Option(
+        Path("tests/fixtures/benign-repo"),
+        "--benign",
+        help="False-positive baseline fixture.",
+    ),
+    output: Path = typer.Option(
+        Path("bench/reports"),
+        "--output",
+        "-o",
+        help="Directory for markdown/JSON reports.",
+    ),
+) -> None:
+    """Generate the first useful benchmark report (known-bad + FP baseline)."""
+    if not lab_dir.is_dir():
+        console.print(f"[red]Lab directory not found:[/red] {lab_dir}")
+        raise typer.Exit(code=1)
+    if not benign.is_dir():
+        console.print(f"[red]Benign fixture not found:[/red] {benign}")
+        raise typer.Exit(code=1)
+
+    result = collect_report(lab_dir, benign)
+    md_path, json_path = write_report_files(result, output)
+
+    table = Table(title="Benchmark report")
+    table.add_column("Metric")
+    table.add_column("Value")
+    table.add_row(
+        "Detection rate",
+        f"{result.known_bad.detection_rate} ({result.known_bad.scenarios_passed}/{result.known_bad.scenarios_total})",
+    )
+    table.add_row("Mean score", str(result.known_bad.mean_score))
+    table.add_row(
+        "FP baseline clean",
+        "[green]yes[/green]" if result.false_positive.clean else "[red]no[/red]",
+    )
+    console.print(table)
+    console.print(f"Markdown: [cyan]{md_path}[/cyan]")
+    console.print(f"JSON:     [cyan]{json_path}[/cyan]")
+    console.print(f"Latest:   [cyan]{output / 'latest.md'}[/cyan]")
 
 
 if __name__ == "__main__":

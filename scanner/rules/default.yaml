@@ -38,10 +38,10 @@ rules:
 
   - id: mcp-remote
     severity: high
-    pattern: '("mcpServers"|transport["\']?\s*:\s*["\']sse["\']|"url"\s*:\s*"https?://)'
+    pattern: 'mcpServers|"transport"\s*:\s*"sse"|"url"\s*:\s*"https?://'
     description: Remote MCP server definition in repo config
 
   - id: hook-command
     severity: high
-    pattern: '(sessionStart|preToolUse|postToolUse|"command"\s*:\s*".*hooks?/)'
+    pattern: 'sessionStart|preToolUse|postToolUse|"command"\s*:\s*".*hooks?/'
     description: IDE hook command that may run on session or tool events

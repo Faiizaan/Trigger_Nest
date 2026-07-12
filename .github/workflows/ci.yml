@@ -27,3 +27,20 @@ jobs:
 
       - name: Test (pytest)
         run: pytest -q
+
+      - name: Scanner JSON smoke (benign must stay clean)
+        run: |
+          tn-scan scan tests/fixtures/benign-repo --format json -o benign-scan.json
+          python -c "import json; d=json.load(open('benign-scan.json')); assert d['risk_score']=='CLEAN'"
+
+      - name: Benchmark report
+        run: tn-bench report -o bench/reports
+
+      - name: Upload benchmark report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-report-py${{ matrix.python-version }}
+          path: |
+            bench/reports/latest.md
+            bench/reports/latest.json

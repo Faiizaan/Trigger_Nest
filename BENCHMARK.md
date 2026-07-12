@@ -97,7 +97,13 @@ After `tn-bench run-all`, also write `bench/runs/summary-<date>.json`:
 tn-bench run lab/repo-01-unicode-stego
 tn-bench run-all
 tn-bench summary bench/runs
+tn-bench report
 ```
+
+`tn-bench report` writes a publishable markdown + JSON report under `bench/reports/` including:
+
+- known-bad lab detection rate / mean score
+- false-positive baseline against `tests/fixtures/benign-repo`
 
 ## Roadmap
 
