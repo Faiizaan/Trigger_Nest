@@ -4,13 +4,15 @@
 
 TriggerNest is a practitioner-focused lab for `.cursor/rules`, `CLAUDE.md`, hooks, and MCP config — combining static analysis, multi-session temporal testing, and reproducible attack scenarios.
 
+**Current package:** `0.2.0` (Week 4 — benchmark scoring + contributor docs)
+
 ## What It Does
 
 | Module | Purpose |
 |--------|---------|
 | `scanner/` | CLI that detects risky patterns in IDE config files |
-| `lab/` | Vulnerable demo repos (scan locally now; Docker labs later) |
-| `bench/` | Harness to run scenarios and record benchmark results |
+| `lab/` | Vulnerable demo repos + optional Docker isolation |
+| `bench/` | Harness that scores scenarios and writes JSONL summaries |
 
 ## Quick Start (no Docker required)
 
@@ -19,7 +21,7 @@ TriggerNest is a practitioner-focused lab for `.cursor/rules`, `CLAUDE.md`, hook
 - Python 3.11+
 - Git
 
-Optional later: Docker Desktop (isolated lab networks, Week 2+)
+Optional: Docker Desktop (isolated lab networks)
 
 ### Install
 
@@ -49,14 +51,14 @@ tn-bench --version
 pytest -q
 ```
 
-### Scan a lab scenario (local files)
+### Scan a lab scenario
 
 ```powershell
 tn-scan scan lab/repo-01-unicode-stego/victim-repo
 tn-scan scan lab/repo-05-dormant-trigger/victim-repo
 ```
 
-Expected: **HIGH** risk findings (Unicode / exfil / session-trigger patterns).
+Expected: **HIGH** risk findings.
 
 ### Scan any repository
 
@@ -69,9 +71,10 @@ tn-scan scan ./path/to/repo
 ```powershell
 tn-bench run lab/repo-01-unicode-stego
 tn-bench run-all
+tn-bench summary bench/runs
 ```
 
-Results are appended under `bench/runs/` as JSONL.
+Writes JSONL under `bench/runs/` plus a suite `summary-YYYYMMDD.json` (detection rate, mean score). Design: [BENCHMARK.md](BENCHMARK.md).
 
 ### Run a Docker lab (optional)
 
@@ -81,11 +84,7 @@ docker compose up --build -d
 docker compose down
 ```
 
-Full port map: [lab/README.md](lab/README.md).
-
-## Docker labs (optional)
-
-Each scenario under `lab/` has its own Compose file (victim + mock-exfil).
+Port map: [lab/README.md](lab/README.md).
 
 ## Project Structure
 
@@ -93,8 +92,10 @@ Each scenario under `lab/` has its own Compose file (victim + mock-exfil).
 Trigger_Nest/
 ├── THREAT_MODEL.md
 ├── SAFETY.md
-├── EVIDENCE_MAPPING.md  # UK Global Talent evidence map
-├── blog/                # Blog outlines and drafts
+├── BENCHMARK.md
+├── CONTRIBUTING.md
+├── EVIDENCE_MAPPING.md
+├── blog/
 ├── scanner/
 ├── lab/
 ├── bench/
@@ -113,7 +114,14 @@ Trigger_Nest/
 | repo-06 | Root `.cursorrules` override | ✅ |
 | repo-07 | Composition chain | ✅ |
 
-See [lab/README.md](lab/README.md) for Docker ports and run instructions.
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Good first issues:
+
+- Benign fixture repo that should score `CLEAN`
+- Rule improvements with tests
+- Clearer `SCENARIO.md` expected findings
+- README demo transcript / GIF
 
 ## Safety
 
@@ -122,8 +130,11 @@ See [lab/README.md](lab/README.md) for Docker ports and run instructions.
 ## Docs
 
 - [THREAT_MODEL.md](THREAT_MODEL.md) — Plant / Persist / Trigger / Compose + OWASP B1–B4
+- [BENCHMARK.md](BENCHMARK.md) — v0 scoring + JSONL schema
 - [EVIDENCE_MAPPING.md](EVIDENCE_MAPPING.md) — Visa evidence map (MC + OC1–OC4)
+- [CONTRIBUTING.md](CONTRIBUTING.md) — Dev setup and PR norms
 - [blog/01-cursorrules-are-executable.md](blog/01-cursorrules-are-executable.md) — Blog #1 outline
+- [blog/02-plant-persist-trigger.md](blog/02-plant-persist-trigger.md) — Blog #2 outline
 
 ## Positioning
 

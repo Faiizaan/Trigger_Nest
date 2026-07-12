@@ -24,9 +24,9 @@ Use this sheet to build toward the evidence pack — not after the fact. Map eac
 | 2 | THREAT_MODEL.md + OWASP B1–B4 mapping | ✅ In repo | OC1, OC3 | Cite in blogs and letters |
 | 3 | Scanner MVP (`tn-scan`) | ✅ In repo | OC1, OC3 | Demo GIF / CLI transcript in Blog #1 |
 | 4 | Lab scenarios (repo-01–07; expand toward 10–12) | ✅ 7 scenarios | OC1, OC3 | Reproducible without real credentials |
-| 5 | Benchmark harness + published numbers | 🔲 Month 4–6 | OC1, OC3 | Detection rates, false positives |
-| 6 | Blog #1 — `.cursorrules` are executable | 🟡 Outline only | OC2 | Publish Week 2; tie to Miasma / TrapDoor |
-| 7 | Blog #2 — Plant / Persist / Trigger | 🔲 Month 2 | OC2 | Reference Sleeper Attack paper + lab |
+| 5 | Benchmark harness + published numbers | 🟡 v0 scoring (Week 4) | OC1, OC3 | Detection rate + mean score; multi-IDE later |
+| 6 | Blog #1 — `.cursorrules` are executable | 🟡 Outline only | OC2 | Publish when ready; tie to Miasma / TrapDoor |
+| 7 | Blog #2 — Plant / Persist / Trigger | 🟡 Outline (Week 4) | OC2 | Reference Sleeper Attack paper + lab |
 | 8 | Blog #3 — Building TriggerNest architecture | 🔲 Month 3 | OC2, OC3 | Architecture + design choices |
 | 9 | Blog #4 — Composition attacks | 🔲 Month 4 | OC1, OC2 | Differentiator vs static scanners |
 | 10 | Blog #5 — From finding to Sigma / ATR | 🔲 Month 5–6 | OC1, OC2 | Optional if bridge ships |
