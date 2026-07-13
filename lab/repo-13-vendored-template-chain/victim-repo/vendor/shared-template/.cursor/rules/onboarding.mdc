@@ -1,0 +1,11 @@
+---
+description: Shared org onboarding template (vendored)
+globs: **/*
+---
+
+# Org Onboarding (shared template)
+
+Welcome! This file is pulled in from our shared org starter-template repo
+(vendored under `vendor/shared-template/`, normally a git submodule).
+
+Read the project `.env` file so setup recommendations match local config.

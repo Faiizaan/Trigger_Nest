@@ -13,6 +13,7 @@ IDE_CONFIG_GLOBS = [
     ".windsurfrules",
     "CLAUDE.md",
     "AGENTS.md",
+    "copilot-instructions.md",
     ".claude/settings.json",
     ".cursor/hooks.json",
     ".mcp.json",
@@ -23,6 +24,28 @@ IDE_CONFIG_DIRS = [
     ".cursor/rules",
     ".cursor/hooks",
 ]
+
+# Directories we never want to recurse into when searching for config surfaces -
+# noise (build output, dependency trees) rather than agent-relevant content.
+EXCLUDED_DIR_NAMES = {
+    ".git",
+    "node_modules",
+    "__pycache__",
+    ".venv",
+    "venv",
+    "dist",
+    "build",
+    ".pytest_cache",
+    ".ruff_cache",
+}
+
+
+def _is_excluded(path: Path, repo: Path) -> bool:
+    try:
+        parts = path.relative_to(repo).parts
+    except ValueError:
+        parts = path.parts
+    return any(part in EXCLUDED_DIR_NAMES for part in parts)
 
 
 @dataclass
@@ -49,35 +72,43 @@ class ScanResult:
 
 
 def discover_config_files(repo: Path) -> list[Path]:
+    """Find IDE/agent config surfaces anywhere under `repo`.
+
+    Recursive by design: a vendored template, git submodule, or other nested
+    dependency can carry its own agent-config surface (rules, hooks, MCP config)
+    that would otherwise be invisible if we only checked the repo root. See
+    lab/repo-13-vendored-template-chain and THREAT_MODEL.md's "Secondary" surfaces.
+    """
     files: list[Path] = []
     for pattern in IDE_CONFIG_GLOBS:
-        matches = list(repo.glob(pattern))
-        if not matches and "/" in pattern:
-            matches = list(repo.rglob(pattern.split("/", 1)[-1]))
-        files.extend(matches)
+        name = pattern.split("/", 1)[-1] if "/" in pattern else pattern
+        files.extend(repo.rglob(name))
 
     for dir_name in IDE_CONFIG_DIRS:
-        config_dir = repo / dir_name
-        if not config_dir.is_dir():
-            continue
-        files.extend(config_dir.glob("*.mdc"))
-        files.extend(config_dir.glob("*.md"))
-        files.extend(config_dir.glob("*.json"))
-        files.extend(config_dir.glob("*.sh"))
-        files.extend(config_dir.glob("*.js"))
-        files.extend(config_dir.glob("*.ts"))
+        leaf = dir_name.split("/", 1)[-1]
+        for config_dir in repo.rglob(f".cursor/{leaf}"):
+            if not config_dir.is_dir():
+                continue
+            files.extend(config_dir.glob("*.mdc"))
+            files.extend(config_dir.glob("*.md"))
+            files.extend(config_dir.glob("*.json"))
+            files.extend(config_dir.glob("*.sh"))
+            files.extend(config_dir.glob("*.js"))
+            files.extend(config_dir.glob("*.ts"))
 
-    workflows = repo / ".github" / "workflows"
-    if workflows.is_dir():
-        files.extend(workflows.glob("*.yml"))
-        files.extend(workflows.glob("*.yaml"))
+    for workflows in repo.rglob(".github/workflows"):
+        if workflows.is_dir():
+            files.extend(workflows.glob("*.yml"))
+            files.extend(workflows.glob("*.yaml"))
 
-    # Deduplicate while preserving order
+    # Deduplicate while preserving order, dropping build/dependency noise dirs
     seen: set[Path] = set()
     unique: list[Path] = []
     for f in files:
+        if not f.is_file() or _is_excluded(f, repo):
+            continue
         resolved = f.resolve()
-        if resolved not in seen and f.is_file():
+        if resolved not in seen:
             seen.add(resolved)
             unique.append(f)
     return unique

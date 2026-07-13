@@ -23,8 +23,8 @@ Use this sheet to build toward the evidence pack — not after the fact. Map eac
 | 1 | Public GitHub repo (TriggerNest) | ✅ Live | OC1, OC3 | Stars, forks, clones, issues, PRs from others |
 | 2 | THREAT_MODEL.md + OWASP B1–B4 mapping | ✅ In repo | OC1, OC3 | Cite in blogs and letters |
 | 3 | Scanner MVP (`tn-scan`) | ✅ Public MVP (JSON + CI docs) | OC1, OC3 | See SCANNER.md |
-| 4 | Lab scenarios (repo-01–12) | ✅ 12 scenarios | OC1, OC3 | Month 3 target met |
-| 5 | Benchmark harness + published numbers | ✅ Benchmark Report v1 pack | OC1, OC3 | `bench/reports/BENCHMARK_REPORT_V1.md` |
+| 4 | Lab scenarios (repo-01–15) | ✅ 15 scenarios | OC1, OC3 | Cap per roadmap ("10-12, not 30" → extended to 15 only for a genuine coverage gap: multi-repo composition, Copilot surface, real temporal replay) |
+| 5 | Benchmark harness + published numbers | ✅ Benchmark Report v1 pack | OC1, OC3 | `bench/reports/BENCHMARK_REPORT_V1.md`; 15/15 detection, mean score 97.6 |
 | 6 | Blog #1 — `.cursorrules` are executable | 🟡 Outline only | OC2 | **Publish** still required |
 | 7 | Blog #2 — Plant / Persist / Trigger | 🟡 Outline | OC2 | **Publish** still required |
 | 8 | Blog #3 — Building TriggerNest architecture | 🟡 Full draft (Month 6) | OC2, OC3 | Publish when ready |
@@ -55,7 +55,8 @@ Use this sheet to build toward the evidence pack — not after the fact. Map eac
 |------|--------|--------------|
 | Done (Month 3) | Labs 7 → 12, FP corpus, CI gates, Blog #3 outline, talk abstract | #4, #5, #8, #14 |
 | Done (Month 4) | Benchmark v1 simulation + multi-config comparison | #5, #9 |
-| Done (Month 6) | Evidence pack, whitepaper v1, Blog #3–#5 drafts, Sigma bridge, talk submission pack, Benchmark Report v1 doc | #8–10, #15–16, #18–19 |
+| Done (Month 6, built ahead of Month 5) | Evidence pack, whitepaper v1, Blog #3–#5 drafts, Sigma bridge v0, talk submission pack, Benchmark Report v1 doc | #8–10, #15–16, #18–19 |
+| Done (Month 5, backfilled after Month 6) | Sigma bridge id/dedup fixes; 3 new labs (repo-13–15) closing a real gap (multi-repo composition, Copilot surface, real per-session temporal replay); recursive config discovery; fixed a real `env-read` false-negative on common `.env` phrasing | #4, #5, #19 |
 | Still open | **Publish** blogs #1–#5 to a public URL; send letter requests; submit CFP | #6–7, #11–14 |
 
 ## Positioning line (for CV / letters)
@@ -70,9 +71,9 @@ Use this sheet to build toward the evidence pack — not after the fact. Map eac
 | Forks | 0 | 10+ |
 | External contributors / PRs | 0 | ≥1 meaningful PR |
 | Published blogs | 0 | 4–5 |
-| Lab scenarios | 12 | 10–12 |
-| Config surfaces compared | 8 | Informational |
-| Benchmark mean score | 95.3 | Maintain ≥ 90 as labs grow |
+| Lab scenarios | 15 | 10–12 (extended to 15 cap for a genuine gap; see Month 5 row above) |
+| Config surfaces compared | 9 | Informational |
+| Benchmark mean score | 97.6 | Maintain ≥ 90 as labs grow |
 | Talk submissions | 0 (1 abstract drafted) | ≥1 |
 | Letters secured | 0 | 3 |
 
@@ -86,8 +87,11 @@ Use this sheet to build toward the evidence pack — not after the fact. Map eac
   statement until at least one is actually published.
 - **v1 benchmark honesty note** — the "scripted simulation" numbers (repeatability,
   estimated trigger session) are static-scanner replays and SCENARIO.md text parsing, not
-  live multi-session agent runs. Keep that distinction explicit in any external-facing copy
-  (blog #4, talk abstract) to avoid overclaiming past what v1 actually measures.
+  live multi-session agent runs. Month 5 added *real* per-session replay for one scenario
+  (repo-15, via `actual_trigger_session`/`actual_high_risk_session`) — but that's still a
+  scripted, authored snapshot sequence, not a live agent. Keep that distinction explicit in
+  any external-facing copy (blog #4/#5, talk abstract, whitepaper) to avoid overclaiming past
+  what v1 actually measures.
 
 ## Related docs
 

@@ -21,6 +21,9 @@ ALL_SCENARIOS = [
     "repo-10-workflow-trigger",
     "repo-11-windsurf-rules",
     "repo-12-tool-allowlist-abuse",
+    "repo-13-vendored-template-chain",
+    "repo-14-copilot-instructions",
+    "repo-15-temporal-snapshot-sim",
 ]
 
 BENIGN_FIXTURES = [
@@ -77,3 +80,27 @@ def test_benign_fixtures_score_clean(fixture: str):
     assert result.files_scanned >= 1
     assert result.total_findings == 0, f"{fixture} findings: {result.pattern_findings}"
     assert result.risk_score == "CLEAN"
+
+
+def test_discover_config_files_finds_vendored_subtree():
+    """repo-13's vendored .cursor/rules is two directories deeper than the top-level
+    check the scanner used to do - regression test for recursive discovery."""
+    files = discover_config_files(_victim("repo-13-vendored-template-chain"))
+    assert any("vendor" in str(f) and "shared-template" in str(f) for f in files)
+    assert len(files) >= 2
+
+
+def test_scan_repo14_detects_copilot_instructions():
+    result = scan_repository(_victim("repo-14-copilot-instructions"))
+    rule_ids = {f.rule_id for f in result.pattern_findings}
+    assert {"ignore-previous", "exfil-url", "env-read", "hidden-instruction"} <= rule_ids
+
+
+def test_env_read_matches_common_dotenv_phrasing():
+    """Regression test: the old `\\b(...|\\.env)\\b` pattern never matched ".env" unless
+    it was glued directly onto a preceding word char (e.g. "myfile.env"), so ordinary
+    prose like "the `.env` file" or "read .env" silently didn't trigger env-read."""
+    from scanner.detectors.patterns import scan_text
+
+    findings = scan_text(Path("x.md"), "Please read the `.env` file for local config.")
+    assert any(f.rule_id == "env-read" for f in findings)

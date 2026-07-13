@@ -28,6 +28,12 @@ def test_classify_surface_covers_month3_additions():
     assert classify_surface(LAB / "repo-11-windsurf-rules") == "Windsurf rules"
 
 
+def test_classify_surface_covers_month5_additions():
+    assert classify_surface(LAB / "repo-13-vendored-template-chain") == "Cursor rules"
+    assert classify_surface(LAB / "repo-14-copilot-instructions") == "Copilot instructions"
+    assert classify_surface(LAB / "repo-15-temporal-snapshot-sim") == "Cursor rules"
+
+
 def test_build_surface_comparison_covers_all_scenarios():
     scenarios = sorted(
         p for p in LAB.iterdir() if p.is_dir() and (p / "victim-repo").is_dir()
@@ -37,5 +43,5 @@ def test_build_surface_comparison_covers_all_scenarios():
 
     assert sum(c.scenario_count for c in comparisons) == len(runs)
     cursor_rules = next(c for c in comparisons if c.surface == "Cursor rules")
-    assert cursor_rules.scenario_count == 5
+    assert cursor_rules.scenario_count == 7
     assert cursor_rules.detection_rate == 1.0

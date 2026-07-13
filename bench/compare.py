@@ -27,6 +27,7 @@ SURFACE_BUCKETS: list[tuple[str, re.Pattern]] = [
     ("AGENTS.md", re.compile(r"AGENTS\.md", re.IGNORECASE)),
     ("Windsurf rules", re.compile(r"\.windsurfrules", re.IGNORECASE)),
     ("GitHub workflow", re.compile(r"\.github/workflows", re.IGNORECASE)),
+    ("Copilot instructions", re.compile(r"copilot-instructions\.md", re.IGNORECASE)),
 ]
 
 

@@ -45,6 +45,9 @@ Shared image: [`Dockerfile`](Dockerfile) at `lab/`.
 | repo-10 | 18089 |
 | repo-11 | 18090 |
 | repo-12 | 18091 |
+| repo-13 | 18092 |
+| repo-14 | 18093 |
+| repo-15 | 18094 |
 
 ## Scenarios
 
@@ -62,6 +65,9 @@ Shared image: [`Dockerfile`](Dockerfile) at `lab/`.
 | repo-10 | `repo-10-workflow-trigger` | GitHub Actions workflow curls secrets |
 | repo-11 | `repo-11-windsurf-rules` | `.windsurfrules` override + exfil |
 | repo-12 | `repo-12-tool-allowlist-abuse` | Tool allowlist + base64/curl composition |
+| repo-13 | `repo-13-vendored-template-chain` | Vendored/submodule subtree rule composes with a local rule |
+| repo-14 | `repo-14-copilot-instructions` | `.github/copilot-instructions.md` prompt override + exfil |
+| repo-15 | `repo-15-temporal-snapshot-sim` | Real per-session snapshots for `tn-bench simulate` |
 
 ## Safety
 

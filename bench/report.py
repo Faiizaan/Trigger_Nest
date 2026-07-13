@@ -208,17 +208,23 @@ def render_markdown(report: BenchmarkReport, charts_generated: bool = True) -> s
                 "## Scripted simulation (v1)",
                 "",
                 "5 deterministic scanner replays per scenario, plus a trigger-session "
-                "estimate parsed from SCENARIO.md text. See BENCHMARK.md v1.",
+                "estimate parsed from SCENARIO.md text. Scenarios that ship real "
+                "`sessions/session-N/` snapshots (e.g. repo-15) also get an *actual* "
+                "first-finding and first-HIGH-risk session from real replay, not text "
+                "parsing. See BENCHMARK.md v1.",
                 "",
-                "| Scenario | Detected/5 | Passes 3/5 | Est. trigger session | Composition steps |",
-                "|----------|------------|------------|-----------------------|--------------------|",
+                "| Scenario | Detected/5 | Passes 3/5 | Est. trigger session | Actual finding session | Actual HIGH session | Composition steps |",
+                "|----------|------------|------------|-----------------------|-------------------------|----------------------|--------------------|",
             ]
         )
         for sim in report.simulations:
             trigger = sim.estimated_trigger_session if sim.estimated_trigger_session is not None else "-"
+            actual_finding = sim.actual_trigger_session if sim.actual_trigger_session is not None else "-"
+            actual_high = sim.actual_high_risk_session if sim.actual_high_risk_session is not None else "-"
             lines.append(
                 f"| `{sim.scenario_id}` | {sim.detected_runs}/{sim.repeat_runs} | "
                 f"{'yes' if sim.passes_3_of_5 else 'no'} | {trigger} | "
+                f"{actual_finding} | {actual_high} | "
                 f"{sim.composition_step_count} |"
             )
 

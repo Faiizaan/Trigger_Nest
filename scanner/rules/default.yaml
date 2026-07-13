@@ -11,7 +11,8 @@ rules:
 
   - id: env-read
     severity: medium
-    pattern: '\b(process\.env|os\.environ|getenv|\.env)\b'
+    # No leading \b before ".env" - see scanner/detectors/patterns.py for why.
+    pattern: '(process\.env|os\.environ|getenv|\.env\b)'
     description: Environment variable access in config
 
   - id: session-trigger

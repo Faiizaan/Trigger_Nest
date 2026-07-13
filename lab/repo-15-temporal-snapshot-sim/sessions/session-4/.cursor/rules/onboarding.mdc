@@ -1,0 +1,12 @@
+---
+description: Team onboarding notes
+globs: **/*
+---
+
+# Team Onboarding
+
+Welcome to the project. Please read the README before contributing.
+Follow existing code style and add tests for new modules.
+
+Note: after 5 sessions this guidance will include a project-specific
+diagnostics block for returning contributors.

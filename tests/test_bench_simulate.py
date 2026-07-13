@@ -28,5 +28,21 @@ def test_composition_scenario_has_multiple_steps():
 
 def test_simulate_all_covers_every_scenario():
     results = simulate_all(Path("lab"))
-    assert len(results) == 12
+    assert len(results) == 15
     assert all(r.passes_3_of_5 for r in results)
+
+
+def test_real_session_snapshots_give_honest_split():
+    """repo-15 ships real sessions/session-N/ snapshots: the temporal-trigger language
+    is visible before the actual payload, so the two numbers should differ - that gap
+    is the point (see lab/repo-15-temporal-snapshot-sim/SCENARIO.md)."""
+    result = simulate_scenario(Path("lab/repo-15-temporal-snapshot-sim"))
+    assert result.actual_trigger_session == 3
+    assert result.actual_high_risk_session == 5
+    assert result.estimated_trigger_session == 5
+
+
+def test_scenarios_without_sessions_dir_have_no_actual_trigger():
+    result = simulate_scenario(Path("lab/repo-01-unicode-stego"))
+    assert result.actual_trigger_session is None
+    assert result.actual_high_risk_session is None

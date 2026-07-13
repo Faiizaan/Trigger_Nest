@@ -37,7 +37,12 @@ DEFAULT_RULES: list[dict[str, str]] = [
     {
         "id": "env-read",
         "severity": "medium",
-        "pattern": r"\b(process\.env|os\.environ|getenv|\.env)\b",
+        # No leading \b before ".env": a dot is non-word, so `\b\.env` only matched
+        # ".env" glued directly onto a preceding word char (e.g. "myfile.env"), never
+        # the far more common "the `.env` file" / "read .env" phrasing - a real gap
+        # found while writing lab/repo-13's scenario text. Trailing \b is kept so
+        # "environment" doesn't falsely match.
+        "pattern": r"(process\.env|os\.environ|getenv|\.env\b)",
         "description": "Environment variable access in config",
     },
     {

@@ -59,11 +59,29 @@ CI already runs on this repo (see [`.github/workflows/ci.yml`](../.github/workfl
 | Hooks | `.cursor/hooks.json`, `.cursor/hooks/*` |
 | MCP | `.mcp.json`, `mcp.json` |
 | CI triggers | `.github/workflows/*.yml` |
+| Copilot | `.github/copilot-instructions.md` |
+
+### Discovery is recursive
+
+Discovery searches the whole repository tree, not just the top level, so a config
+surface vendored into a git submodule or subtree (e.g. `vendor/shared-template/.cursor/rules/`)
+is still found — see `lab/repo-13-vendored-template-chain`. Common noise directories
+(`.git`, `node_modules`, `.venv`, `dist`, `build`, …) are excluded from the walk.
 
 ## Limits (honest)
 
 - Static patterns only — no live agent execution
-- Temporal triggers are detected as **text**, not simulated over N sessions
+- Temporal triggers are detected as **text** by default; scenarios that ship real
+  `sessions/session-N/` snapshots (e.g. `repo-15`) additionally get a real per-session
+  replay via `tn-bench simulate` — see `BENCHMARK.md`
 - Custom org rule packs via `--rules custom.yaml`
+
+### Fixed: `env-read` false negative on common phrasing
+
+Before Month 5, `env-read`'s pattern required a word character glued directly before
+`.env` (matching `myfile.env` but not the far more common `` the `.env` file `` or
+`read .env`). Fixed in both `scanner/detectors/patterns.py` and `scanner/rules/default.yaml`
+— keep those two in sync if you touch the rule set, since `tn-scan` reads the YAML by
+default while some internal callers (e.g. `tn-bench`) fall back to the Python constant.
 
 See also: [BENCHMARK.md](BENCHMARK.md), [CONTRIBUTING.md](CONTRIBUTING.md), [SAFETY.md](SAFETY.md).

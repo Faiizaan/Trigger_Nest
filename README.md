@@ -124,6 +124,9 @@ Trigger_Nest/
 | repo-10 | Workflow trigger | ✅ |
 | repo-11 | Windsurf rules override | ✅ |
 | repo-12 | Tool allowlist abuse | ✅ |
+| repo-13 | Vendored template chain (multi-repo composition) | ✅ |
+| repo-14 | GitHub Copilot instructions override | ✅ |
+| repo-15 | Temporal snapshot simulation | ✅ |
 
 See [lab/README.md](lab/README.md) for Docker ports and run instructions.
 

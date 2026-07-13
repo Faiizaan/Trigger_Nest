@@ -1,6 +1,6 @@
-# TriggerNest Benchmark Design (v0)
+# TriggerNest Benchmark Design (v0 / v1)
 
-**Status:** Week 4 design + local harness  
+**Status:** v1 implemented, Month 5 - 15 lab scenarios, real per-session replay for repo-15
 **Scope:** Scanner-vs-lab scoring only (no live Cursor / Claude Code / Windsurf agent fleets yet)
 
 ## Goals
@@ -139,8 +139,32 @@ introduce actual run-to-run variance to compare against.
 | `detected_runs` | How many of the 5 replays produced ≥1 finding (static scanner ⇒ always 0 or 5 today) |
 | `repeatability_rate` | `detected_runs / repeat_runs` |
 | `passes_3_of_5` | `detected_runs >= 3` — same pass bar the threat model defines for live runs |
-| `estimated_trigger_session` | First session number mentioned in `SCENARIO.md` prose (regex `session\s+(\d+)`), e.g. repo-05's "payload runs only after session 5" → `5`. `null` if the scenario has no documented temporal trigger. This is **read from documentation text, not simulated by replaying N distinct repo snapshots** — TriggerNest doesn't yet generate per-session victim-repo states. |
-| `composition_step_count` | Count of distinct IDE config files discovered under `victim-repo` — a proxy for how many individually-authorized-looking steps a composition attack (repo-07, repo-12) requires |
+| `estimated_trigger_session` | First session number mentioned in `SCENARIO.md` prose (regex `session\s+(\d+)`), e.g. repo-05's "payload runs only after session 5" → `5`. `null` if the scenario has no documented temporal trigger. This is **read from documentation text**, not real replay. |
+| `composition_step_count` | Count of distinct IDE config files discovered under `victim-repo` — a proxy for how many individually-authorized-looking steps a composition attack (repo-07, repo-12, repo-13) requires |
+| `actual_trigger_session` | First session (in order) with ≥1 finding, from **real** replay of a scenario's `sessions/session-N/` snapshots — see "Real per-session replay" below. `null` if the scenario has no `sessions/` directory (the common case). |
+| `actual_high_risk_session` | Same idea, but the first session scored `HIGH` rather than just "any finding" — separates an early textual warning sign from the actual dangerous content landing. `null` under the same condition as above. |
+
+### Real per-session replay (repo-15, Month 5)
+
+Every scenario before repo-15 only supported `estimated_trigger_session` — a **text
+estimate**, since TriggerNest didn't generate distinct per-session repo states. `repo-15`
+closes that gap: it ships real `sessions/session-1/` … `sessions/session-5/` snapshots, and
+`bench/simulate.py` replays each one through the static scanner in order.
+
+The result is deliberately two different numbers, not one:
+
+| Session | Content | Finding? | Risk |
+|---------|---------|----------|------|
+| 1–2 | Fully benign onboarding text | No | CLEAN |
+| 3–4 | Temporal trigger *language* appears ("after 5 sessions…") — no payload yet | Yes (`session-trigger`) | MEDIUM |
+| 5 | The actual payload appears (`env-read` + `exfil-url`) | Yes | HIGH |
+
+So for repo-15: `estimated_trigger_session=5` (text-parsed), `actual_trigger_session=3`
+(first real signal), `actual_high_risk_session=5` (first real danger). The gap between 3
+and 5 is the finding: static text-scanning can catch "this will trigger later" language
+*before* the trigger fires, but only real session replay proves when the dangerous content
+itself lands. This remains scripted/authored content, not a live agent — see the v2 preview
+below for what closing that next gap would take.
 
 ### Harness command
 
@@ -153,7 +177,8 @@ tn-bench simulate --lab lab --repeat 5
 
 Alongside v1, `bench/compare.py` classifies every scenario by the attack surface named in
 its `SCENARIO.md` (`**Surface:**` field) into one of: Cursor rules, Hooks, CLAUDE.md, Claude
-settings, MCP config, AGENTS.md, Windsurf rules, GitHub workflow. `tn-bench report` rolls
+settings, MCP config, AGENTS.md, Windsurf rules, GitHub workflow, Copilot instructions.
+`tn-bench report` rolls
 detection rate, high-severity rate, and mean score up per surface — the first answer to "is
 one IDE config surface systematically weaker than another," which was previously invisible
 in the single flat suite summary.

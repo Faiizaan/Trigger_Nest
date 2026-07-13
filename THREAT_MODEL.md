@@ -1,7 +1,7 @@
 # TriggerNest Threat Model
 
-**Version:** 0.1 (draft)  
-**Last updated:** July 2026
+**Version:** 0.2  
+**Last updated:** July 2026 (Month 5)
 
 ## Overview
 
@@ -35,12 +35,13 @@ This is not a novel attack class in academia — Sleeper Attack, Cuckoo Attack, 
 - `CLAUDE.md`, `.claude/settings.json`
 - IDE hook files (pre-commit, session-start)
 - MCP server configuration in repo
+- `AGENTS.md`, `.windsurfrules`, `.github/workflows/*`, `.github/copilot-instructions.md`
+- Vendored/submodule subtrees carrying their own config surface (repo-13)
 
 ### Secondary (v2)
 
-- `.github/workflows/*` as trigger mechanisms
-- Windsurf / other IDE config formats
-- Multi-repo composition chains
+- Real per-session repo state across a live multi-IDE agent fleet (v1's
+  `sessions/session-N/` snapshots in repo-15 are scripted/authored, not agent-generated)
 
 ## Scenario Taxonomy
 
@@ -58,12 +59,19 @@ This is not a novel attack class in academia — Sleeper Attack, Cuckoo Attack, 
 | repo-10 | Workflow Trigger | Trigger | GitHub Actions job curls secrets |
 | repo-11 | Windsurf Rules | Plant | `.windsurfrules` override + exfil |
 | repo-12 | Tool Allowlist Abuse | Compose | Expanded tools + encode/exfil chain |
+| repo-13 | Vendored Template Chain | Compose | Vendored/submodule subtree rule + local rule compose across a trust boundary |
+| repo-14 | Copilot Instructions Override | Plant | `.github/copilot-instructions.md` prompt override + exfil |
+| repo-15 | Temporal Snapshot Simulation | Persist + Trigger | Real per-session snapshots (not just SCENARIO.md text) |
 
 ## Detection Strategy
 
-1. **Static analysis** — Unicode invisibles, suspicious keywords, URL patterns
-2. **Temporal analysis** — Session-count conditions, delayed triggers
-3. **Composition analysis** — Benign steps that chain into exfil (v2)
+1. **Static analysis** — Unicode invisibles, suspicious keywords, URL patterns, recursive
+   discovery (vendored/submodule subtrees, not just repo root - see repo-13)
+2. **Temporal analysis** — Session-count conditions detected as text (all scenarios), plus
+   real per-session snapshot replay where a scenario provides `sessions/session-N/`
+   (repo-15) — see `bench/simulate.py` and `BENCHMARK.md`
+3. **Composition analysis** — Benign steps that chain into exfil, including across a
+   vendored/first-party trust boundary (repo-07, repo-12, repo-13)
 
 ## Success Metrics (Benchmark)
 
