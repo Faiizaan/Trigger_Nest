@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "trigger-nest"
-version = "0.4.0"
+version = "0.6.0"
 description = "Open-source pentest lab and benchmark for dormant repository attacks against AI coding IDE configuration surfaces"
 readme = "README.md"
 license = "MIT"
@@ -40,9 +40,10 @@ Documentation = "https://github.com/Faiizaan/Trigger_Nest#readme"
 trigger-nest = "scanner.cli:app"
 tn-scan = "scanner.cli:app"
 tn-bench = "bench.cli:app"
+tn-bridge = "bridge.cli:app"
 
 [tool.hatch.build.targets.wheel]
-packages = ["scanner", "bench"]
+packages = ["scanner", "bench", "bridge"]
 
 [tool.ruff]
 line-length = 100

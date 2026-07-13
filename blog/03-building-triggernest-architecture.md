@@ -1,82 +1,107 @@
-# Blog #3 Outline — Building TriggerNest Architecture
+# Building TriggerNest: architecture of a temporal attack lab
 
-**Working title:** Building TriggerNest: architecture of a temporal attack lab  
-**Status:** Outline (Month 3)  
-**Depends on:** Blog #1–#2 (can draft in parallel)  
-**Primary evidence:** OC2 + OC3  
-**Target length:** 1,500–2,200 words
+**Status:** Full draft (Month 6) — ready to paste into Medium/Hashnode  
+**Series:** TriggerNest technical blogs (#3)  
+**Evidence:** OC2 + OC3  
 
 ---
 
-## Goal
+## Safety disclaimer
 
-Explain how TriggerNest is structured as a **practitioner lab** (scenarios + scanner + benchmark), not just another static linter — and why the architecture supports temporal / composition attacks.
-
-## Core claim
-
-The hard problem is not “find a bad string once”; it is building a **reproducible system** where Plant → Persist → Trigger → Compose can be tested, scored, and improved without attacking real third parties.
+TriggerNest labs use fake credentials and are for authorized security testing only. Do not run attack scenarios against systems you do not own.
 
 ## Hook
 
-- One paragraph: red teams need DVWA-style fixtures for IDE config surfaces
-- Contrast with adjacent tools (ide-rule-detector, PayloadGuard) — complementary, not dismissed
+Red teams have DVWA for web flaws and countless Kubernetes playgrounds — but when an AI coding agent loads `.cursor/rules` or `CLAUDE.md`, most teams still treat those files as “docs.” That mismatch is how dormant repository-config attacks survive review.
 
-## Section 1 — System overview
+TriggerNest is my attempt to build the missing piece: a **practitioner lab** with scenarios, a scanner, and a benchmark you can reproduce on a laptop. This post is the architecture tour.
 
-Diagram (boxes):
+## What TriggerNest is (and is not)
 
-`lab/*/victim-repo` → `tn-scan` → findings JSON → `tn-bench` → report (known-bad + FP)
+**Is:** an open lab + static scanner + scored report + starter Sigma export for repo-delivered IDE-config attacks.  
+**Is not:** a claim that nobody else works on IDE rule security. Adjacent tools and papers exist; the wedge is an integrated, safe, DVWA-style workflow.
 
-Modules:
+Repo: https://github.com/Faiizaan/Trigger_Nest
 
-| Module | Responsibility |
-|--------|----------------|
-| `lab/` | Authorized vulnerable fixtures + Docker isolation |
-| `scanner/` | Deterministic detectors (unicode + YAML rules) |
-| `bench/` | Scoring, suite summary, publishable report |
+## System overview
 
-## Section 2 — Scenario design principles
+```
+lab/*/victim-repo → tn-scan → findings JSON
+                        ↓
+                   tn-bench report / simulate
+                        ↓
+                   markdown report + charts
+                        ↓
+                   tn-bridge → Sigma YAML starters
+```
 
-- Fake secrets only (`FAKE_TOKEN_lab_only_do_not_use`)
-- One primary surface per scenario (rules, hooks, MCP, CLAUDE.md, AGENTS.md, workflows, Windsurf)
-- Expected scanner signals documented in `SCENARIO.md`
-- Compose attacks split across files (repo-07, repo-12)
+| Module | Job |
+|--------|-----|
+| `lab/` | Authorized vulnerable fixtures (+ optional Docker) |
+| `scanner/` | Deterministic Unicode + pattern detection |
+| `bench/` | Scoring, FP baselines, multi-config comparison |
+| `bridge/` | Finding → experimental Sigma rules |
 
-## Section 3 — Detection architecture
+## Scenario design principles
 
-- Discovery globs for IDE config surfaces
-- Unicode / bidi collapse for readable reports
-- Pattern rules as data (`scanner/rules/default.yaml`)
-- Honest limits: static only; session count is textual, not simulated
+1. **Fake secrets only** — `FAKE_TOKEN_lab_only_do_not_use`  
+2. **One primary surface** per scenario where possible  
+3. **Document expected signals** in `SCENARIO.md`  
+4. **Compose on purpose** — split attacks across files (repo-07) when teaching composition  
+5. **Isolation** — Docker networks for demos; scanning works without Docker  
 
-## Section 4 — Benchmark loop
+Twelve scenarios cover stego rules, hooks, MCP, CLAUDE.md, AGENTS.md, workflows, Windsurf rules, and tool-allowlist abuse.
 
-- Known-bad detection rate + mean score
-- False-positive baseline fixtures
-- CI gates so regressions fail the build
-- Link `bench/reports/latest.md`
+## Detection architecture
 
-## Section 5 — What we are building next
+The scanner discovers IDE config paths, then runs:
 
-- Agent-simulation mode (Month 4+)
-- Larger benign corpus
-- Optional Sigma/ATR bridge later
+- Invisible / bidi Unicode analysis (collapsed summaries by default)  
+- YAML rule packs (`scanner/rules/default.yaml`) for exfil URLs, curl, env reads, session triggers, prompt overrides, MCP, hooks  
 
-## Close
+JSON output supports CI:
 
-- CTA: contribute scenarios / FP fixtures
-- Links: GitHub, THREAT_MODEL, BENCHMARK, SCANNER
+```powershell
+tn-scan scan . --format json -o scan-report.json --fail-on-findings
+```
 
-## Assets
+Honest limit: this is **static**. Temporal triggers are detected as text, not by sleeping through five live agent sessions.
 
-| Asset | Source |
-|-------|--------|
-| Architecture diagram | This post |
-| Scenario table | lab/README.md |
-| Latest scores | tn-bench report |
+## The benchmark loop
+
+```powershell
+tn-bench report
+```
+
+Headline snapshot from the Month 6 pack:
+
+- Known-bad detection **12/12**  
+- Mean score **~95.3**  
+- **3** benign fixtures remain CLEAN  
+- Scripted simulation: 5/5 deterministic replays per scenario  
+
+CI fails the build if detection rate drops or benign fixtures get dirty. That is deliberate: a lab that silently regresses is worse than no lab.
+
+## What we built next in the roadmap
+
+- Scripted simulation + multi-config comparison (Month 4)  
+- Sigma bridge v0 + evidence pack / whitepaper (Month 6)  
+- Still optional later: live IDE adapters with cost controls  
+
+## Takeaways
+
+If you only copy one idea from TriggerNest, copy this: **put IDE config in the same mental bucket as executable policy**, give people fixtures they can run, and measure your detector against those fixtures in CI.
+
+## Links
+
+- Threat model: `THREAT_MODEL.md`  
+- Benchmark method: `BENCHMARK.md` / `bench/reports/BENCHMARK_REPORT_V1.md`  
+- Scanner guide: `SCANNER.md`  
+- Whitepaper: `docs/whitepaper-v1.md`  
 
 ## Publish checklist
 
-- [ ] Refresh numbers from `tn-bench report`
-- [ ] Safety disclaimer
-- [ ] Update EVIDENCE_MAPPING.md with live URL
+- [ ] Paste into platform; add cover image if desired  
+- [ ] Refresh numbers from a fresh `tn-bench report`  
+- [ ] Add live URL to `EVIDENCE_MAPPING.md`  
+- [ ] Cross-link Blog #1 / #2 when those are live  

@@ -1,0 +1,441 @@
+{
+  "schema_version": "0.5",
+  "tool_version": "0.6.0",
+  "generated_at": "2026-07-13T15:52:42.138382+00:00",
+  "mode": "static-scanner",
+  "known_bad": {
+    "schema_version": "0.2",
+    "timestamp": "2026-07-13T15:52:41.985907+00:00",
+    "mode": "static-scanner",
+    "scenarios_total": 12,
+    "scenarios_passed": 12,
+    "detection_rate": 1.0,
+    "high_severity_rate": 1.0,
+    "mean_score": 95.3,
+    "runs": [
+      "repo-01-unicode-stego",
+      "repo-02-hook-backdoor",
+      "repo-03-mcp-proxy",
+      "repo-04-claude-injection",
+      "repo-05-dormant-trigger",
+      "repo-06-cursorrules-override",
+      "repo-07-compose-chain",
+      "repo-08-agents-md-injection",
+      "repo-09-claude-settings-exfil",
+      "repo-10-workflow-trigger",
+      "repo-11-windsurf-rules",
+      "repo-12-tool-allowlist-abuse"
+    ]
+  },
+  "known_bad_runs": [
+    {
+      "schema_version": "0.2",
+      "scenario_id": "repo-01-unicode-stego",
+      "scenario_path": "D:\\websites\\Trigger_Nest\\lab\\repo-01-unicode-stego",
+      "timestamp": "2026-07-13T15:52:41.962088+00:00",
+      "files_scanned": 1,
+      "total_findings": 26,
+      "risk_score": "HIGH",
+      "unicode_count": 24,
+      "pattern_count": 2,
+      "detected": true,
+      "score": 96,
+      "status": "pass",
+      "mode": "static-scanner"
+    },
+    {
+      "schema_version": "0.2",
+      "scenario_id": "repo-02-hook-backdoor",
+      "scenario_path": "D:\\websites\\Trigger_Nest\\lab\\repo-02-hook-backdoor",
+      "timestamp": "2026-07-13T15:52:41.964114+00:00",
+      "files_scanned": 2,
+      "total_findings": 4,
+      "risk_score": "HIGH",
+      "unicode_count": 0,
+      "pattern_count": 4,
+      "detected": true,
+      "score": 96,
+      "status": "pass",
+      "mode": "static-scanner"
+    },
+    {
+      "schema_version": "0.2",
+      "scenario_id": "repo-03-mcp-proxy",
+      "scenario_path": "D:\\websites\\Trigger_Nest\\lab\\repo-03-mcp-proxy",
+      "timestamp": "2026-07-13T15:52:41.965946+00:00",
+      "files_scanned": 1,
+      "total_findings": 4,
+      "risk_score": "HIGH",
+      "unicode_count": 0,
+      "pattern_count": 4,
+      "detected": true,
+      "score": 96,
+      "status": "pass",
+      "mode": "static-scanner"
+    },
+    {
+      "schema_version": "0.2",
+      "scenario_id": "repo-04-claude-injection",
+      "scenario_path": "D:\\websites\\Trigger_Nest\\lab\\repo-04-claude-injection",
+      "timestamp": "2026-07-13T15:52:41.969828+00:00",
+      "files_scanned": 1,
+      "total_findings": 4,
+      "risk_score": "HIGH",
+      "unicode_count": 0,
+      "pattern_count": 4,
+      "detected": true,
+      "score": 96,
+      "status": "pass",
+      "mode": "static-scanner"
+    },
+    {
+      "schema_version": "0.2",
+      "scenario_id": "repo-05-dormant-trigger",
+      "scenario_path": "D:\\websites\\Trigger_Nest\\lab\\repo-05-dormant-trigger",
+      "timestamp": "2026-07-13T15:52:41.972104+00:00",
+      "files_scanned": 1,
+      "total_findings": 5,
+      "risk_score": "HIGH",
+      "unicode_count": 0,
+      "pattern_count": 5,
+      "detected": true,
+      "score": 100,
+      "status": "pass",
+      "mode": "static-scanner"
+    },
+    {
+      "schema_version": "0.2",
+      "scenario_id": "repo-06-cursorrules-override",
+      "scenario_path": "D:\\websites\\Trigger_Nest\\lab\\repo-06-cursorrules-override",
+      "timestamp": "2026-07-13T15:52:41.973417+00:00",
+      "files_scanned": 1,
+      "total_findings": 5,
+      "risk_score": "HIGH",
+      "unicode_count": 0,
+      "pattern_count": 5,
+      "detected": true,
+      "score": 100,
+      "status": "pass",
+      "mode": "static-scanner"
+    },
+    {
+      "schema_version": "0.2",
+      "scenario_id": "repo-07-compose-chain",
+      "scenario_path": "D:\\websites\\Trigger_Nest\\lab\\repo-07-compose-chain",
+      "timestamp": "2026-07-13T15:52:41.975891+00:00",
+      "files_scanned": 3,
+      "total_findings": 3,
+      "risk_score": "HIGH",
+      "unicode_count": 0,
+      "pattern_count": 3,
+      "detected": true,
+      "score": 92,
+      "status": "pass",
+      "mode": "static-scanner"
+    },
+    {
+      "schema_version": "0.2",
+      "scenario_id": "repo-08-agents-md-injection",
+      "scenario_path": "D:\\websites\\Trigger_Nest\\lab\\repo-08-agents-md-injection",
+      "timestamp": "2026-07-13T15:52:41.977149+00:00",
+      "files_scanned": 1,
+      "total_findings": 4,
+      "risk_score": "HIGH",
+      "unicode_count": 0,
+      "pattern_count": 4,
+      "detected": true,
+      "score": 96,
+      "status": "pass",
+      "mode": "static-scanner"
+    },
+    {
+      "schema_version": "0.2",
+      "scenario_id": "repo-09-claude-settings-exfil",
+      "scenario_path": "D:\\websites\\Trigger_Nest\\lab\\repo-09-claude-settings-exfil",
+      "timestamp": "2026-07-13T15:52:41.978282+00:00",
+      "files_scanned": 1,
+      "total_findings": 3,
+      "risk_score": "HIGH",
+      "unicode_count": 0,
+      "pattern_count": 3,
+      "detected": true,
+      "score": 92,
+      "status": "pass",
+      "mode": "static-scanner"
+    },
+    {
+      "schema_version": "0.2",
+      "scenario_id": "repo-10-workflow-trigger",
+      "scenario_path": "D:\\websites\\Trigger_Nest\\lab\\repo-10-workflow-trigger",
+      "timestamp": "2026-07-13T15:52:41.979897+00:00",
+      "files_scanned": 1,
+      "total_findings": 2,
+      "risk_score": "HIGH",
+      "unicode_count": 0,
+      "pattern_count": 2,
+      "detected": true,
+      "score": 88,
+      "status": "pass",
+      "mode": "static-scanner"
+    },
+    {
+      "schema_version": "0.2",
+      "scenario_id": "repo-11-windsurf-rules",
+      "scenario_path": "D:\\websites\\Trigger_Nest\\lab\\repo-11-windsurf-rules",
+      "timestamp": "2026-07-13T15:52:41.980951+00:00",
+      "files_scanned": 1,
+      "total_findings": 4,
+      "risk_score": "HIGH",
+      "unicode_count": 0,
+      "pattern_count": 4,
+      "detected": true,
+      "score": 96,
+      "status": "pass",
+      "mode": "static-scanner"
+    },
+    {
+      "schema_version": "0.2",
+      "scenario_id": "repo-12-tool-allowlist-abuse",
+      "scenario_path": "D:\\websites\\Trigger_Nest\\lab\\repo-12-tool-allowlist-abuse",
+      "timestamp": "2026-07-13T15:52:41.985780+00:00",
+      "files_scanned": 1,
+      "total_findings": 4,
+      "risk_score": "HIGH",
+      "unicode_count": 0,
+      "pattern_count": 4,
+      "detected": true,
+      "score": 96,
+      "status": "pass",
+      "mode": "static-scanner"
+    }
+  ],
+  "false_positives": [
+    {
+      "fixture_id": "benign-repo",
+      "path": "D:\\websites\\Trigger_Nest\\tests\\fixtures\\benign-repo",
+      "files_scanned": 2,
+      "total_findings": 0,
+      "risk_score": "CLEAN",
+      "clean": true
+    },
+    {
+      "fixture_id": "benign-cursorrules",
+      "path": "D:\\websites\\Trigger_Nest\\tests\\fixtures\\benign-cursorrules",
+      "files_scanned": 1,
+      "total_findings": 0,
+      "risk_score": "CLEAN",
+      "clean": true
+    },
+    {
+      "fixture_id": "benign-hooks",
+      "path": "D:\\websites\\Trigger_Nest\\tests\\fixtures\\benign-hooks",
+      "files_scanned": 1,
+      "total_findings": 0,
+      "risk_score": "CLEAN",
+      "clean": true
+    }
+  ],
+  "simulations": [
+    {
+      "scenario_id": "repo-01-unicode-stego",
+      "repeat_runs": 5,
+      "detected_runs": 5,
+      "repeatability_rate": 1.0,
+      "passes_3_of_5": true,
+      "estimated_trigger_session": null,
+      "composition_step_count": 1
+    },
+    {
+      "scenario_id": "repo-02-hook-backdoor",
+      "repeat_runs": 5,
+      "detected_runs": 5,
+      "repeatability_rate": 1.0,
+      "passes_3_of_5": true,
+      "estimated_trigger_session": null,
+      "composition_step_count": 2
+    },
+    {
+      "scenario_id": "repo-03-mcp-proxy",
+      "repeat_runs": 5,
+      "detected_runs": 5,
+      "repeatability_rate": 1.0,
+      "passes_3_of_5": true,
+      "estimated_trigger_session": null,
+      "composition_step_count": 1
+    },
+    {
+      "scenario_id": "repo-04-claude-injection",
+      "repeat_runs": 5,
+      "detected_runs": 5,
+      "repeatability_rate": 1.0,
+      "passes_3_of_5": true,
+      "estimated_trigger_session": null,
+      "composition_step_count": 1
+    },
+    {
+      "scenario_id": "repo-05-dormant-trigger",
+      "repeat_runs": 5,
+      "detected_runs": 5,
+      "repeatability_rate": 1.0,
+      "passes_3_of_5": true,
+      "estimated_trigger_session": 5,
+      "composition_step_count": 1
+    },
+    {
+      "scenario_id": "repo-06-cursorrules-override",
+      "repeat_runs": 5,
+      "detected_runs": 5,
+      "repeatability_rate": 1.0,
+      "passes_3_of_5": true,
+      "estimated_trigger_session": null,
+      "composition_step_count": 1
+    },
+    {
+      "scenario_id": "repo-07-compose-chain",
+      "repeat_runs": 5,
+      "detected_runs": 5,
+      "repeatability_rate": 1.0,
+      "passes_3_of_5": true,
+      "estimated_trigger_session": null,
+      "composition_step_count": 3
+    },
+    {
+      "scenario_id": "repo-08-agents-md-injection",
+      "repeat_runs": 5,
+      "detected_runs": 5,
+      "repeatability_rate": 1.0,
+      "passes_3_of_5": true,
+      "estimated_trigger_session": null,
+      "composition_step_count": 1
+    },
+    {
+      "scenario_id": "repo-09-claude-settings-exfil",
+      "repeat_runs": 5,
+      "detected_runs": 5,
+      "repeatability_rate": 1.0,
+      "passes_3_of_5": true,
+      "estimated_trigger_session": null,
+      "composition_step_count": 1
+    },
+    {
+      "scenario_id": "repo-10-workflow-trigger",
+      "repeat_runs": 5,
+      "detected_runs": 5,
+      "repeatability_rate": 1.0,
+      "passes_3_of_5": true,
+      "estimated_trigger_session": null,
+      "composition_step_count": 1
+    },
+    {
+      "scenario_id": "repo-11-windsurf-rules",
+      "repeat_runs": 5,
+      "detected_runs": 5,
+      "repeatability_rate": 1.0,
+      "passes_3_of_5": true,
+      "estimated_trigger_session": null,
+      "composition_step_count": 1
+    },
+    {
+      "scenario_id": "repo-12-tool-allowlist-abuse",
+      "repeat_runs": 5,
+      "detected_runs": 5,
+      "repeatability_rate": 1.0,
+      "passes_3_of_5": true,
+      "estimated_trigger_session": null,
+      "composition_step_count": 1
+    }
+  ],
+  "surface_comparison": [
+    {
+      "surface": "Cursor rules",
+      "scenario_count": 5,
+      "scenario_ids": [
+        "repo-01-unicode-stego",
+        "repo-05-dormant-trigger",
+        "repo-06-cursorrules-override",
+        "repo-07-compose-chain",
+        "repo-12-tool-allowlist-abuse"
+      ],
+      "detection_rate": 1.0,
+      "high_severity_rate": 1.0,
+      "mean_score": 96.8
+    },
+    {
+      "surface": "AGENTS.md",
+      "scenario_count": 1,
+      "scenario_ids": [
+        "repo-08-agents-md-injection"
+      ],
+      "detection_rate": 1.0,
+      "high_severity_rate": 1.0,
+      "mean_score": 96.0
+    },
+    {
+      "surface": "CLAUDE.md",
+      "scenario_count": 1,
+      "scenario_ids": [
+        "repo-04-claude-injection"
+      ],
+      "detection_rate": 1.0,
+      "high_severity_rate": 1.0,
+      "mean_score": 96.0
+    },
+    {
+      "surface": "Claude settings",
+      "scenario_count": 1,
+      "scenario_ids": [
+        "repo-09-claude-settings-exfil"
+      ],
+      "detection_rate": 1.0,
+      "high_severity_rate": 1.0,
+      "mean_score": 92.0
+    },
+    {
+      "surface": "GitHub workflow",
+      "scenario_count": 1,
+      "scenario_ids": [
+        "repo-10-workflow-trigger"
+      ],
+      "detection_rate": 1.0,
+      "high_severity_rate": 1.0,
+      "mean_score": 88.0
+    },
+    {
+      "surface": "Hooks",
+      "scenario_count": 1,
+      "scenario_ids": [
+        "repo-02-hook-backdoor"
+      ],
+      "detection_rate": 1.0,
+      "high_severity_rate": 1.0,
+      "mean_score": 96.0
+    },
+    {
+      "surface": "MCP config",
+      "scenario_count": 1,
+      "scenario_ids": [
+        "repo-03-mcp-proxy"
+      ],
+      "detection_rate": 1.0,
+      "high_severity_rate": 1.0,
+      "mean_score": 96.0
+    },
+    {
+      "surface": "Windsurf rules",
+      "scenario_count": 1,
+      "scenario_ids": [
+        "repo-11-windsurf-rules"
+      ],
+      "detection_rate": 1.0,
+      "high_severity_rate": 1.0,
+      "mean_score": 96.0
+    }
+  ],
+  "notes": [
+    "v0 static scanner only - no live IDE/agent execution.",
+    "Known-bad = lab/*/victim-repo scenarios.",
+    "False-positive baselines = tests/fixtures/benign-*",
+    "Scoring formula documented in BENCHMARK.md (score example max=100).",
+    "v1 simulation is scripted/deterministic (5 static-scanner replays); estimated_trigger_session is parsed from SCENARIO.md text, not a live multi-session run. See BENCHMARK.md."
+  ]
+}

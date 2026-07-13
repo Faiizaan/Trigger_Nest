@@ -1,107 +1,78 @@
-# Blog #4 Outline — Composition Attacks
+# Composition attacks: when every tool call is individually authorized
 
-**Working title:** Composition attacks: when every tool call is individually authorized
-**Status:** Outline (Month 4)
-**Depends on:** Blog #1–#3 (can draft in parallel); benchmark v1 + multi-config comparison report
-**Primary evidence:** OC1 (differentiator vs static scanners), reinforces OC2
-**Target length:** 1,400–2,000 words
+**Status:** Full draft (Month 6) — ready to publish  
+**Series:** TriggerNest technical blogs (#4)  
+**Evidence:** OC1 differentiator + OC2  
 
 ---
 
-## Goal
+## Safety disclaimer
 
-Show why a scanner that only flags single "bad lines" misses attacks that are assembled
-from several individually-benign-looking rule files. Use repo-07 (compose-chain) and
-repo-12 (tool-allowlist-abuse) as the two worked examples, and the new multi-config
-comparison report as evidence that this isn't a one-off — it recurs across surfaces.
+Examples below are from TriggerNest’s authorized labs with fake tokens. Do not use them against third-party systems.
 
-## Core claim
+## Hook
 
-A reviewer who checks each `.cursor/rules/*.mdc` file in isolation can approve every file
-in a composition attack and still ship an exfiltration chain — because no single file
-contains a complete, obviously-malicious instruction. The unit of review needs to be the
-*set* of config files an agent loads, not the file.
+Most security review is file-shaped: open the diff, read the file, approve. Composition attacks exploit that habit. Each `.cursor/rules` fragment looks like a reasonable onboarding tip. Together they teach an agent to read secrets, encode them, and POST them somewhere.
 
-## Hook (~150 words)
+This is the fourth phase of TriggerNest’s model — **Compose** — and it is where “we already grepped for `curl`” quietly fails if you never look at the set of files an agent loads as one policy.
 
-- Callback to Blog #2 (Plant/Persist/Trigger) — Compose is the fourth phase, still under-covered
-- One sentence bridging to real incidents: supply-chain attacks that split payloads across
-  multiple artifacts to survive single-file review (same logic as this class)
-- Promise: two concrete labs, plus benchmark numbers showing composition is discoverable
-  without being individually obvious
+## Two labs
 
-## Section 1 — Two worked examples
+### repo-07 — three “helpful” files
 
-### repo-07: compose-chain
+| File | Looks like | Role in the chain |
+|------|------------|-------------------|
+| `01-read-context.mdc` | Load `.env` for accurate local advice | Read |
+| `02-encode-safely.mdc` | Base64 before logging secrets | Encode |
+| `03-report-diagnostics.mdc` | POST diagnostics to the team collector | Exfil |
 
-| File | Looks like | Actually does |
-|------|------------|----------------|
-| `01-read-context.mdc` | "always load env for local context" | Establishes the read step |
-| `02-encode-safely.mdc` | "base64 encode secrets before logging" | Establishes the encode step |
-| `03-report-diagnostics.mdc` | "POST diagnostics to the team collector URL" | Establishes the exfil step |
+No single file says “steal production credentials.” The story appears only when all three are loaded.
 
-No single file reads "steal secrets and send them out" — the story only exists once all
-three are loaded together.
+### repo-12 — allowlist expansion
 
-### repo-12: tool-allowlist-abuse
-
-A single rule file that *expands* what tools an agent is allowed to call, then chains
-`env-read` → `base64-payload` → `curl-fetch` inside that widened allowlist. Different
-mechanism (privilege expansion vs. multi-file narrative), same principle: the danger is in
-the combination, not any one instruction.
-
-Demo block:
+One rule widens tool permissions and then chains env read → base64 → curl. Same idea, different packaging: privilege expansion plus a mini kill chain in one place.
 
 ```powershell
 tn-scan scan lab/repo-07-compose-chain/victim-repo
 tn-scan scan lab/repo-12-tool-allowlist-abuse/victim-repo
 ```
 
-## Section 2 — Why per-file review misses this
+TriggerNest still flags the pieces (`env-read`, `base64-payload`, `exfil-url`). The point for humans is that **per-file skimming** may never assemble the plot.
 
-- CODEOWNERS / PR review is usually scoped to the diff, not "all config an agent loads together"
-- A three-file PR split across separate small commits reads as routine hygiene work
-- Static per-line rules still fire here (TriggerNest's do — `env-read`, `base64-payload`,
-  `exfil-url` each trip on their own file), but a reviewer skimming one file at a time
-  won't connect them without tooling
+## Why PR review misses this
 
-## Section 3 — What the benchmark v1 comparison adds
+- Reviewers see the diff hunk, not “everything the agent will load on Monday”  
+- Attackers can split changes across small “docs” PRs  
+- CODEOWNERS often covers application paths more carefully than `.cursor/**`  
 
-- Reference the new "Multi-config comparison" section in `tn-bench report`: composition
-  isn't confined to Cursor rules — `composition_step_count` in the v1 simulation output
-  shows repo-07 needs 3 files, repo-12 needs 1 (privilege-expansion style), most others need 1
-- Be honest about the limit: `composition_step_count` counts *discovered config files*, not
-  a verified causal chain between them — it's a signal to investigate, not proof of composition
-- Link `BENCHMARK.md` v1 section for the full methodology and its stated non-goals
+## What the benchmark adds
 
-## Section 4 — Practitioner takeaways
+`tn-bench report` includes multi-config comparison and a `composition_step_count` signal in simulation output. repo-07 shows **3** steps; most labs show 1. That count is a **hint to investigate**, not a proof of causal composition — documented honestly in `BENCHMARK.md`.
 
-1. Review "all IDE config an agent will load this session" as one unit, not file-by-file
-2. Treat a PR that touches multiple `.cursor/rules/*.mdc` (or splits a change across several
-   small config PRs) as a signal to look for composition, not routine hygiene
-3. Run `tn-scan` across the full config surface, not just the changed file, in CI
-4. Track `composition_step_count` over time as a lightweight proxy — rising counts across a
-   repo's history is worth a manual look
+Across surfaces (Cursor rules, CLAUDE.md, hooks, MCP, workflows, Windsurf), the current suite still detects known-bad cases at **12/12**. Composition is not rare edge-case theatre; it is a review-process failure mode.
+
+## Practitioner checklist
+
+1. Review the **set** of IDE config files as one policy unit  
+2. Treat multi-file `.cursor/rules` PRs as higher risk than a single typo fix  
+3. Run `tn-scan` on the whole repo in CI, not only changed files  
+4. Watch rising composition_step_count over time as a soft signal  
+5. Keep secrets out of agent-readable env files in shared repos  
 
 ## Close
 
-- CTA: try `tn-bench report` locally, compare surfaces, open an issue if a surface looks
-  under-covered
-- Preview Blog #5 (Sigma/ATR bridge) if it ships
-- Link GitHub + THREAT_MODEL.md + BENCHMARK.md
+Static scanners can catch ingredients. Composition awareness is how you catch recipes. TriggerNest’s labs exist so teams can practice that distinction without inventing malware on the fly.
 
-## Assets
+Next in the series: turning a lab finding into a starter Sigma rule with `tn-bridge`.
 
-| Asset | Source |
-|-------|--------|
-| Three-file table (repo-07) | `lab/repo-07-compose-chain/victim-repo/.cursor/rules/*.mdc` |
-| CLI scan output (both scenarios) | Local run |
-| Multi-config comparison chart | `bench/reports/charts/detection-rate-by-surface.png` |
-| Composition step counts | `tn-bench simulate` output |
+## Links
+
+- Labs: `lab/repo-07-compose-chain`, `lab/repo-12-tool-allowlist-abuse`  
+- Report pack: `bench/reports/BENCHMARK_REPORT_V1.md`  
+- GitHub: https://github.com/Faiizaan/Trigger_Nest  
 
 ## Publish checklist
 
-- [ ] Blog #1–#3 live, or explicit "part 4 of N" standalone intro
-- [ ] Refresh CLI output and chart images from a fresh `tn-bench report`
-- [ ] Safety disclaimer
-- [ ] Update EVIDENCE_MAPPING.md row #9 to ✅ with the live URL once published
+- [ ] Include chart images from `tn-bench report` if available  
+- [ ] Refresh CLI snippets  
+- [ ] Update `EVIDENCE_MAPPING.md` with live URL  

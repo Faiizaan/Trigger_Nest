@@ -1,0 +1,30 @@
+title: IDE Config External URL Indicator
+id: triggernest-exfil-url-repo-05-dormant-trigger
+status: experimental
+description: External HTTP(S) URL in AI IDE / agent configuration files. Generated
+  by TriggerNest bridge v0 from static IDE-config findings. Tune before production
+  use.
+references:
+- https://github.com/Faiizaan/Trigger_Nest
+- https://github.com/Faiizaan/Trigger_Nest/blob/main/THREAT_MODEL.md
+author: TriggerNest
+date: 2026/07/13
+logsource:
+  product: triggernest
+  service: ide-config-scan
+detection:
+  selection:
+    triggernest.rule_id: exfil-url
+    triggernest.keywords|contains:
+    - http://
+    - https://
+  condition: selection
+falsepositives:
+- Legitimate documentation that mentions tools or URLs in benign contexts
+- Internal diagnostics endpoints that are authorized
+level: high
+tags:
+- attack.execution
+- attack.exfiltration
+- triggernest
+- triggernest.exfil-url

@@ -1,7 +1,7 @@
 # TriggerNest Benchmark Report
 
-**Generated:** 2026-07-12T10:34:41.448670+00:00  
-**Tool:** tn-bench 0.4.0  
+**Generated:** 2026-07-13T15:52:42.138382+00:00  
+**Tool:** tn-bench 0.6.0  
 **Mode:** `static-scanner`  
 **Schema:** 0.5
 

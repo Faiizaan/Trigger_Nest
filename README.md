@@ -4,7 +4,7 @@
 
 TriggerNest is a practitioner-focused lab for `.cursor/rules`, `CLAUDE.md`, hooks, and MCP config — combining static analysis, multi-session temporal testing, and reproducible attack scenarios.
 
-**Current package:** `0.4.0` (Month 3 — 12 labs, FP corpus, CI gates)
+**Current package:** `0.6.0` (Month 6 — evidence pack, whitepaper, Sigma bridge)
 
 ## What It Does
 
@@ -88,8 +88,6 @@ docker compose down
 
 Port map: [lab/README.md](lab/README.md).
 
-## Project Structure
-
 ```
 Trigger_Nest/
 ├── THREAT_MODEL.md
@@ -98,7 +96,12 @@ Trigger_Nest/
 ├── SCANNER.md
 ├── CONTRIBUTING.md
 ├── EVIDENCE_MAPPING.md
+├── MONTH6.md
+├── evidence-pack/       # Visa / recommender pack
+├── docs/whitepaper-v1.md
+├── bridge/              # Sigma export (tn-bridge)
 ├── blog/
+├── talks/
 ├── scanner/
 ├── lab/
 ├── bench/
@@ -124,6 +127,8 @@ Trigger_Nest/
 
 See [lab/README.md](lab/README.md) for Docker ports and run instructions.
 
+## Contributing
+
 See [CONTRIBUTING.md](CONTRIBUTING.md). Good first issues:
 
 - Benign fixture repo that should score `CLEAN`
@@ -139,15 +144,15 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Good first issues:
 
 - [THREAT_MODEL.md](THREAT_MODEL.md) — Plant / Persist / Trigger / Compose + OWASP B1–B4
 - [SCANNER.md](SCANNER.md) — Public scanner MVP usage + CI example
-- [BENCHMARK.md](BENCHMARK.md) — v0 scoring + JSONL schema
-- [EVIDENCE_MAPPING.md](EVIDENCE_MAPPING.md) — Visa evidence map (MC + OC1–OC4)
-- [CONTRIBUTING.md](CONTRIBUTING.md) — Dev setup and PR norms
-- [bench/reports/latest.md](bench/reports/latest.md) — Latest benchmark report (generate with `tn-bench report`)
-- [blog/01-cursorrules-are-executable.md](blog/01-cursorrules-are-executable.md) — Blog #1 outline
-- [blog/02-plant-persist-trigger.md](blog/02-plant-persist-trigger.md) — Blog #2 outline
-- [blog/03-building-triggernest-architecture.md](blog/03-building-triggernest-architecture.md) — Blog #3 outline
-- [talks/bsides-owasp-abstract-draft.md](talks/bsides-owasp-abstract-draft.md) — Talk abstract draft
-- [MONTH3.md](MONTH3.md) — Month 3 tracker
+- [BENCHMARK.md](BENCHMARK.md) — scoring + simulation method
+- [bench/reports/BENCHMARK_REPORT_V1.md](bench/reports/BENCHMARK_REPORT_V1.md) — Final benchmark pack
+- [docs/whitepaper-v1.md](docs/whitepaper-v1.md) — Whitepaper v1
+- [bridge/README.md](bridge/README.md) — Sigma bridge (`tn-bridge`)
+- [evidence-pack/README.md](evidence-pack/README.md) — Visa evidence checklist
+- [EVIDENCE_MAPPING.md](EVIDENCE_MAPPING.md) — MC + OC1–OC4 map
+- [blog/](blog/) — Blog drafts #1–#5
+- [talks/SUBMISSION_PACK.md](talks/SUBMISSION_PACK.md) — Talk CFP pack
+- [MONTH6.md](MONTH6.md) — Month 6 tracker
 
 ## Positioning
 

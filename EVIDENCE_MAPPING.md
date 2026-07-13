@@ -24,19 +24,21 @@ Use this sheet to build toward the evidence pack — not after the fact. Map eac
 | 2 | THREAT_MODEL.md + OWASP B1–B4 mapping | ✅ In repo | OC1, OC3 | Cite in blogs and letters |
 | 3 | Scanner MVP (`tn-scan`) | ✅ Public MVP (JSON + CI docs) | OC1, OC3 | See SCANNER.md |
 | 4 | Lab scenarios (repo-01–12) | ✅ 12 scenarios | OC1, OC3 | Month 3 target met |
-| 5 | Benchmark harness + published numbers | ✅ v1 + multi-config comparison | OC1, OC3 | `tn-bench report` / `tn-bench simulate`; 12/12 detection, mean score 95.3, 3 FP baselines clean, 8 config surfaces compared |
-| 6 | Blog #1 — `.cursorrules` are executable | 🟡 Outline only | OC2 | Publish when ready; tie to Miasma / TrapDoor |
-| 7 | Blog #2 — Plant / Persist / Trigger | 🟡 Outline | OC2 | Reference Sleeper Attack paper + lab |
-| 8 | Blog #3 — Building TriggerNest architecture | 🟡 Outline (Month 3) | OC2, OC3 | Architecture + design choices |
-| 9 | Blog #4 — Composition attacks | 🟡 Outline (Month 4) | OC1, OC2 | Differentiator vs static scanners; cites multi-config comparison report |
-| 10 | Blog #5 — From finding to Sigma / ATR | 🔲 Month 5–6 | OC1, OC2 | Optional if bridge ships |
-| 11 | Recommendation letter — London contact | 🔲 After public work | MC2, OC2 | Brief them with 1-page evidence note |
-| 12 | Recommendation letter — MSc / industry | 🔲 After public work | MC2 | Must reference TriggerNest specifically |
+| 5 | Benchmark harness + published numbers | ✅ Benchmark Report v1 pack | OC1, OC3 | `bench/reports/BENCHMARK_REPORT_V1.md` |
+| 6 | Blog #1 — `.cursorrules` are executable | 🟡 Outline only | OC2 | **Publish** still required |
+| 7 | Blog #2 — Plant / Persist / Trigger | 🟡 Outline | OC2 | **Publish** still required |
+| 8 | Blog #3 — Building TriggerNest architecture | 🟡 Full draft (Month 6) | OC2, OC3 | Publish when ready |
+| 9 | Blog #4 — Composition attacks | 🟡 Full draft (Month 6) | OC1, OC2 | Publish when ready |
+| 10 | Blog #5 — From finding to Sigma / ATR | 🟡 Full draft + bridge v0 | OC1, OC2 | `tn-bridge`; publish when ready |
+| 11 | Recommendation letter — London contact | 🔲 After public work | MC2, OC2 | Brief: `evidence-pack/recommender-brief.md` |
+| 12 | Recommendation letter — MSc / industry | 🔲 After public work | MC2 | Email templates in evidence-pack |
 | 13 | Recommendation letter — third expert | 🔲 After public work | MC2 | Prefer domain specialist in AI/security |
-| 14 | Talk submission (BSides / OWASP London) | 🟡 Abstract drafted, not submitted | MC2, OC2 | `talks/bsides-owasp-abstract-draft.md`; submit after Blog #1–2 are live |
-| 15 | Whitepaper (8–12 pages) | 🔲 Month 5–6 | OC4 | Optional; endorse with supervisor |
-| 16 | Personal statement draft | 🔲 Month 2–3 | All | Narrative: problem → tool → impact |
+| 14 | Talk submission (BSides / OWASP London) | 🟡 Submission pack ready | MC2, OC2 | `talks/SUBMISSION_PACK.md`; submit after Blog #1 |
+| 15 | Whitepaper (8–12 pages) | ✅ v1 draft in repo | OC4 | `docs/whitepaper-v1.md` |
+| 16 | Personal statement draft | ✅ Draft in evidence-pack | All | Fill biographical brackets |
 | 17 | Adoption case study / external PR | 🔲 Opportunistic | OC3, MC2 | Document any third-party use |
+| 18 | Visa evidence pack folder | ✅ Month 6 | All | `evidence-pack/README.md` |
+| 19 | Sigma/ATR bridge | ✅ v0 | OC1, OC3 | `bridge/` + `tn-bridge` |
 
 ## Week 1 → Week 2 focus
 
@@ -47,14 +49,14 @@ Use this sheet to build toward the evidence pack — not after the fact. Map eac
 | Week 2 | Publish Blog #1 | #6 → ✅ |
 | Week 2+ | Contact recommenders (after blog is live) | #11–13 |
 
-## Month 3 → Month 4 focus
+## Month 3 → Month 6 focus
 
 | When | Action | Evidence row |
 |------|--------|--------------|
-| Done (Month 3) | Labs 7 → 12, expanded FP corpus (3 fixtures), CI gates, Blog #3 outline, talk abstract draft | #4, #5, #8, #14 |
-| Done (Month 4) | Benchmark v1 (scripted simulation, `tn-bench simulate`), multi-config comparison report + charts, Blog #4 outline, v2 adapter interface stubs (not functional) | #5, #9 |
-| Still open | Publish any blog (all four are outlines, none live) | #6–9 |
-| Next | Once a blog is live: submit talk abstract, approach recommenders | #11–14 |
+| Done (Month 3) | Labs 7 → 12, FP corpus, CI gates, Blog #3 outline, talk abstract | #4, #5, #8, #14 |
+| Done (Month 4) | Benchmark v1 simulation + multi-config comparison | #5, #9 |
+| Done (Month 6) | Evidence pack, whitepaper v1, Blog #3–#5 drafts, Sigma bridge, talk submission pack, Benchmark Report v1 doc | #8–10, #15–16, #18–19 |
+| Still open | **Publish** blogs #1–#5 to a public URL; send letter requests; submit CFP | #6–7, #11–14 |
 
 ## Positioning line (for CV / letters)
 
