@@ -26,6 +26,9 @@ bench/runs/
 *.jsonl
 *.db
 
+# Sigma bridge output (generated, not curated content)
+bridge/examples/
+
 # OS
 .DS_Store
 Thumbs.db
